@@ -3,1318 +3,907 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Achadinhos Oceano — Promoções e cupons selecionados</title>
-<meta name="description" content="As melhores ofertas e achadinhos selecionados da Amazon, Mercado Livre e Shopee com link direto e preço conferido.">
+<title>Vitrine Geral · Achadinhos Oceano</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #07131a;
-    --surface: #0d1f29;
-    --surface-2: #122a38;
-    --border: rgba(125, 211, 252, 0.16);
-    --text: #f0f9ff;
-    --muted: #94b8c9;
-    --accent: #0ea5e9;
-    --accent-2: #38bdf8;
-    --price: #fbbf24;
-    --cta: #22c55e;
-    --cta-hover: #16a34a;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.45;
-  }
-  a { color: inherit; text-decoration: none; }
-  .topo {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 18px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    border-bottom: 1px solid var(--border);
-  }
-  .marca { display: flex; align-items: center; gap: 10px; }
-  .marca-icone {
-    width: 40px; height: 40px; border-radius: 12px;
-    background: linear-gradient(135deg, var(--accent), #0284c7);
-    display: grid; place-items: center; font-size: 20px;
-  }
-  .marca b {
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 1.25rem; display: block; line-height: 1.1;
-  }
-  .marca small { color: var(--muted); font-size: 0.82rem; }
-  .btn-grupo {
-    background: var(--accent);
-    color: #031520;
-    font-weight: 700;
-    padding: 10px 16px;
-    border-radius: 999px;
-    font-size: 0.9rem;
-  }
-  .lojas {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 12px 20px;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .lojas-lbl { color: var(--muted); font-size: 0.85rem; margin-right: 4px; }
-  .chip {
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    padding: 6px 14px;
-    border-radius: 999px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .chip:hover, .chip.ativa {
-    background: var(--accent);
-    color: #031520;
-    border-color: var(--accent);
-  }
-  .wrap { max-width: 1180px; margin: 0 auto; padding: 12px 20px 48px; }
-  .hero {
-    background: linear-gradient(135deg, var(--surface), var(--surface-2));
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 26px 24px;
-    margin-bottom: 24px;
-  }
-  .hero h1 {
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: clamp(1.5rem, 3vw, 2.2rem);
-    margin-bottom: 14px;
-  }
-  .hero h1 em { font-style: normal; color: var(--accent-2); }
-  .busca { display: flex; gap: 10px; max-width: 560px; }
-  .busca input {
-    flex: 1;
-    padding: 11px 15px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    font-size: 0.95rem;
-  }
-  .grade {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 18px;
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: transform .18s ease, border-color .18s ease;
-  }
-  .card:hover { transform: translateY(-3px); border-color: var(--accent); }
-  .card.encerrada { opacity: 0.72; }
-  .card-abrir { cursor: pointer; }
-  .foto {
-    background: #ffffff;
-    height: 200px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 12px;
-  }
-  .foto img { max-width: 100%; max-height: 100%; object-fit: contain; }
-  .sem-foto {
-    width: 100%; height: 100%;
-    background: linear-gradient(135deg, #0f293a, #163b52);
-    color: var(--accent-2);
-    border-radius: 10px;
-    display: grid;
-    place-items: center;
-    font-weight: 700;
-  }
-  .corpo { padding: 14px 14px 8px; }
-  .linha1 {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 8px;
-  }
-  .off {
-    background: var(--price);
-    color: #1c1917;
-    font-weight: 800;
-    font-size: 0.78rem;
-    padding: 3px 8px;
-    border-radius: 7px;
-  }
-  .off.neutro { background: rgba(56, 189, 248, 0.2); color: var(--accent-2); }
-  .off.encerrada { background: rgba(244, 63, 94, 0.22); color: #fda4af; }
-  .when { color: var(--muted); font-size: 0.78rem; }
-  .corpo h3 {
-    font-size: 0.95rem;
-    font-weight: 600;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    min-height: 2.7em;
-    margin-bottom: 10px;
-  }
-  .price { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-  .old { color: var(--muted); text-decoration: line-through; font-size: 0.85rem; }
-  .new { color: var(--price); font-size: 1.25rem; font-weight: 800; }
-  .card.encerrada .new { color: var(--muted); text-decoration: line-through; }
-  .aviso-exp { color: #fda4af; font-size: 0.78rem; margin-top: 6px; }
-  .tags {
-    padding: 8px 14px 14px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-  }
-  .selo {
-    background: rgba(16, 185, 129, 0.18);
-    color: #6ee7b7;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 4px 8px;
-    border-radius: 7px;
-  }
-  .selo.encerrada-tag { background: rgba(244, 63, 94, 0.18); color: #fda4af; }
-  .coupon {
-    border: 1px dashed var(--accent-2);
-    background: rgba(14, 165, 233, 0.12);
-    color: var(--text);
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 4px 8px;
-    border-radius: 7px;
-    cursor: pointer;
-  }
-  .loja {
-    background: var(--surface-2);
-    color: var(--muted);
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 4px 8px;
-    border-radius: 7px;
-  }
-  /* Modal de detalhes da oferta */
-  .modal-backdrop {
-    position: fixed;
-    inset: 0;
-    background: rgba(2, 10, 16, 0.82);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-    z-index: 999;
-  }
-  .modal-backdrop.aberto { display: flex; }
-  .modal-box {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    max-width: 820px;
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    overflow: hidden;
-    position: relative;
-  }
-  .modal-fechar {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    width: 34px;
-    height: 34px;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--bg);
-    color: var(--text);
-    font-size: 1.1rem;
-    cursor: pointer;
-    z-index: 2;
-  }
-  .modal-foto {
-    background: #ffffff;
-    min-height: 260px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-  }
-  .modal-foto img { max-width: 100%; max-height: 300px; object-fit: contain; }
-  .modal-info {
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .modal-info h2 {
-    font-family: 'Bricolage Grotesque', sans-serif;
-    font-size: 1.3rem;
-    padding-right: 26px;
-  }
-  .modal-aviso {
-    font-size: 0.8rem;
-    color: var(--muted);
-    line-height: 1.45;
-  }
-  .modal-aviso.alerta { color: #fda4af; font-weight: 600; }
-  .btn-pegar {
-    display: inline-block;
-    text-align: center;
-    background: var(--cta);
-    color: #052e16;
-    font-weight: 800;
-    padding: 13px 18px;
-    border-radius: 12px;
-    font-size: 0.98rem;
-  }
-  .btn-pegar:hover { background: var(--cta-hover); color: #ffffff; }
-  .rodape {
-    max-width: 1180px;
-    margin: 0 auto;
-    padding: 24px 20px 40px;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 0.82rem;
-    display: grid;
-    gap: 8px;
-  }
-  .vazio { color: var(--muted); padding: 24px 0; }
+:root{
+  --bg:#0B1A1F; --surface:#132830; --surface-2:#19343E;
+  --leaf:#35C75A; --leaf-dark:#07230F; --amber:#FFB84D;
+  --cream:#F2F7EF; --muted:#97B5BE; --strike:#FF8A7A;
+  --border:rgba(255,255,255,.07); --radius:14px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Instrument Sans',system-ui,sans-serif;
+  background:var(--bg);color:var(--cream);min-height:100dvh;
+  overflow-x:hidden;
+}
+a{color:inherit}
+.topo{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:14px 18px;border-bottom:1px solid var(--border);
+  background:rgba(11,26,31,.92);backdrop-filter:blur(8px);
+  position:sticky;top:0;z-index:10;
+}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca .dino{font-size:26px}
+.marca b{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.05rem;display:block;line-height:1.1}
+.marca small{color:var(--muted);font-size:.72rem}
+.btn-grupo{
+  background:var(--leaf);color:var(--leaf-dark);text-decoration:none;
+  font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.88rem;
+  padding:10px 14px;border-radius:12px;white-space:nowrap;
+}
+.lojas{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 18px 0}
+.lojas-lbl{color:var(--muted);font-size:.8rem;font-weight:600}
+.loja-chip{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:.82rem;font-weight:700;text-decoration:none;color:var(--cream);cursor:pointer}
+.loja-chip.ativa{background:var(--amber);color:var(--leaf-dark);border-color:var(--amber)}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 18px 60px}
+.hero h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(1.4rem,4.5vw,2rem);margin-bottom:16px}
+.busca{display:flex;gap:8px;margin-bottom:18px}
+.busca input{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:var(--cream);font-size:.95rem;font-family:inherit}
+.busca button{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;color:var(--cream);font-weight:600;padding:0 18px;cursor:pointer;font-family:inherit}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .12s ease,border-color .12s ease}
+.card:hover{transform:translateY(-2px);border-color:rgba(53,199,90,.4)}
+.foto{background:#fff;aspect-ratio:4/3;overflow:hidden;position:relative}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px}
+.corpo{padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.linha1{display:flex;align-items:center;justify-content:space-between}
+.off{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.9rem;background:var(--amber);color:#3A2400;border-radius:8px;padding:2px 8px}
+.when{color:var(--muted);font-size:.74rem}
+.card h3{font-size:.92rem;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.old{color:var(--strike);text-decoration:line-through;font-size:.83rem}
+.new{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.2rem;color:var(--amber)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.selo{background:var(--leaf);color:var(--leaf-dark);border-radius:8px;padding:2px 8px;font-size:.72rem;font-weight:700}
+.coupon{border:1px dashed rgba(255,184,77,.55);color:var(--amber);border-radius:8px;padding:2px 8px;font-size:.72rem;font-weight:600}
+.loja{background:var(--surface-2);border-radius:8px;padding:2px 8px;font-size:.72rem;color:var(--muted)}
+.vazio{color:var(--muted);padding:30px 0;display:none}
+.cta-grupo{
+  margin-top:42px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:28px 20px;
+  text-align:center;
+}
+.cta-grupo h2{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:800;
+  font-size:clamp(1.2rem,3.2vw,1.55rem);
+  margin-bottom:8px;
+}
+.cta-grupo p{
+  color:var(--muted);
+  font-size:.92rem;
+  margin-bottom:18px;
+}
+.cta-grupo .btn-cta{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--leaf);
+  color:var(--leaf-dark);
+  text-decoration:none;
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-weight:800;
+  font-size:.96rem;
+  padding:13px 22px;
+  border-radius:12px;
+  box-shadow:0 8px 24px rgba(53,199,90,.25);
+  transition:transform .12s ease,filter .12s ease;
+}
+.cta-grupo .btn-cta:hover{
+  transform:translateY(-1px);
+  filter:brightness(1.05);
+}
+.rodape{
+  border-top:1px solid var(--border);
+  padding:24px 18px 34px;
+  text-align:center;
+  color:var(--muted);
+  font-size:.78rem;
+  line-height:1.65;
+}
+.rodape-inner{
+  max-width:1080px;
+  margin:0 auto;
+}
+.rodape-copy{
+  margin-top:6px;
+}
+.rodape-copy a{
+  color:var(--muted);
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+.rodape-copy a:hover{
+  color:var(--cream);
+}
 </style>
 </head>
 <body>
 <header class="topo">
-  <a class="marca" href="./">
-    <span class="marca-icone">🌊</span>
-    <span><b>Achadinhos Oceano</b><small>ofertas e cupons selecionados</small></span>
-  </a>
-  <a class="btn-grupo" href="#vitrine">Ver ofertas do dia</a>
+  <a class="marca" href="#"><span class="dino">🏷️</span><span><b>Achadinhos Oceano</b><small></small></span></a>
+  <a class="btn-grupo" href="https://whatsapp.com/channel/0029VbDk2y12f3EGAlIf1c1z" rel="noopener noreferrer">Canal do WhatsApp</a>
 </header>
 
 <nav class="lojas" aria-label="Lojas">
   <span class="lojas-lbl">Ofertas por loja:</span>
-  <button type="button" class="chip loja-chip ativa" data-filtro="todas">Todas</button>
-  <button type="button" class="chip loja-chip" data-filtro="amazon">Amazon</button>
-  <button type="button" class="chip loja-chip" data-filtro="mercado livre">Mercado Livre</button>
-  <button type="button" class="chip loja-chip" data-filtro="shopee">Shopee</button>
+  <a class="loja-chip ativa" href="#" data-loja="todas">Todas</a>
+  <a class="loja-chip" href="#" data-loja="Amazon">Amazon</a>
+  <a class="loja-chip" href="#" data-loja="Mercado Livre">Mercado Livre</a>
+  <a class="loja-chip" href="#" data-loja="Shopee">Shopee</a>
 </nav>
 
-<main class="wrap" id="vitrine">
+<main class="wrap">
   <section class="hero">
-    <h1>Os melhores <em>achadinhos e promoções</em>, todos num lugar só.</h1>
-    <div class="busca">
-      <input type="search" id="campoBusca" placeholder="Buscar oferta… ex: cozinha, garrafa, organizador" aria-label="Buscar oferta">
-    </div>
+    <h1>Vitrine Geral</h1>
+    <form class="busca" id="formBusca">
+      <input type="search" id="campoBusca" placeholder="Buscar oferta… ex: geladeira, smartwatch" aria-label="Buscar oferta">
+      <button type="submit">Buscar</button>
+    </form>
   </section>
 
+  <p class="vazio" id="msgVazio">Nenhuma oferta encontrada.</p>
   <section class="grade" id="gradeOfertas">
-    
-    <article class="card"
-      data-loja="amazon"
-      data-titulo="evolux, carrinho organizador multiuso gala prateleiras rodinha preto"
-      data-modal-titulo="Evolux, Carrinho Organizador Multiuso Gala Prateleiras Rodinha Preto"
-      data-modal-loja="Amazon"
-      data-modal-preco-novo="R$ 67,07"
-      data-modal-preco-antigo="R$ 78,90"
-      data-modal-off="-15%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom="10OFFAMAZON"
-      data-modal-selo=""
-      data-modal-imagem="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51kyLrdx-4L._AC_SL1500_.jpg"
-      data-modal-link="https://link.amazon/B0aX8CC4Y"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51kyLrdx-4L._AC_SL1500_.jpg" alt="Evolux, Carrinho Organizador Multiuso Gala Prateleiras Rodinha Preto" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Amazon</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-15%</span><span class="when">hoje</span></div>
-          <h3>Evolux, Carrinho Organizador Multiuso Gala Prateleiras Rodinha Preto</h3>
-          <div class="price">
-            <span class="old">R$ 78,90</span>
-            <span class="new">R$ 67,07</span>
-          </div>
-          
-        </div>
+    <a class="card" href="https://meli.la/12cnVuf" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_831187-MLB117539813656_102026-F-celular-xiaomi-poco-c85-nfc-dual-sim-256gb-8gb-ram--brindes.webp" alt="Celular Xiaomi Poco C85 Nfc Dual Sim 256gb 8gb Ram + Brindes Preto" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-10%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Celular Xiaomi Poco C85 Nfc Dual Sim 256gb 8gb Ram + Brindes Preto</h3>
+        <div class="price"><span class="old">R$ 1.899,00</span><span class="new">R$ 1.700,00</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
       </div>
-      <div class="tags"><button type="button" class="coupon js-copiar" data-cupom="10OFFAMAZON" title="Clique para copiar o cupom">🏷️ 10OFFAMAZON</button><span class="loja">Amazon</span></div>
-    </article>
-    
+    </a>
+    <a class="card" href="https://meli.la/2sziXVY" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_820518-MLA87178267107_072025-F.webp" alt="Nível Laser 360 Graus Autonivelante Recarregável Com Suporte" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-16%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Nível Laser 360 Graus Autonivelante Recarregável Com Suporte</h3>
+        <div class="price"><span class="old">R$ 94,35</span><span class="new">R$ 78,99</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/2bMyd6W" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_702043-MLA113520614155_062026-F.webp" alt="Smartwatch Relogio Inteligente D20 Com Fone de Ouvido Bluetooth e Monitor Cardíaco Notificações Chamadas Masculino Feminino Treinos Eletromind" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-60%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Smartwatch Relogio Inteligente D20 Com Fone de Ouvido Bluetooth e Monitor Cardíaco Notificações Chamadas Masculino Feminino Treinos Eletromind</h3>
+        <div class="price"><span class="old">R$ 109,75</span><span class="new">R$ 43,90</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/1pFHBG4" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_666540-MLA114108111681_072026-F.webp" alt="Kit Jogo De Ferramentas Completo 122 Peças Com Soquetes Chaves Martelo Trena Alicate Bits Maleta TBN" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-56%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Kit Jogo De Ferramentas Completo 122 Peças Com Soquetes Chaves Martelo Trena Alicate Bits Maleta TBN</h3>
+        <div class="price"><span class="old">R$ 169,90</span><span class="new">R$ 74,00</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/2vredAr" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_879525-MLA112463905950_062026-F.webp" alt="Kit 6 Potes Vidro Hermético 450ml Tampa Bambu Mantimentos Transparente" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-24%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Kit 6 Potes Vidro Hermético 450ml Tampa Bambu Mantimentos Transparente</h3>
+        <div class="price"><span class="old">R$ 78,90</span><span class="new">R$ 59,90</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/2jFjVWF" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_950958-MLA99452578056_112025-F.webp" alt="Carrinho Cesto Compras Portátil Multiuso Dobrável Artiko Lev Cor Preto" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-31%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Carrinho Cesto Compras Portátil Multiuso Dobrável Artiko Lev Cor Preto</h3>
+        <div class="price"><span class="old">R$ 174,88</span><span class="new">R$ 119,90</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/2BE2cxr" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_883159-MLB113123413099_062026-F-heemli-ducha-chuveiro-alta-autolimpante-articulavel-quadrada.webp" alt="Heemli Ducha Chuveiro Alta Autolimpante Articulável Quadrada Prateado Cromado" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-32%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Heemli Ducha Chuveiro Alta Autolimpante Articulável Quadrada Prateado Cromado</h3>
+        <div class="price"><span class="old">R$ 85,70</span><span class="new">R$ 58,00</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/1oczxRS" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_942972-MLB121254194288_122026-F-scooter-moto-eletrica-azm-x13-1000w-painel-nfc-32kmh.webp" alt="Scooter Moto Elétrica Azm X13 1000w Painel Nfc 32km/h Prateado 14"" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-25%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Scooter Moto Elétrica Azm X13 1000w Painel Nfc 32km/h Prateado 14"</h3>
+        <div class="price"><span class="old">R$ 6.000,00</span><span class="new">R$ 4.500,00</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/1DZJagp" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_729385-MLB110999938511_042026-F.webp" alt="Panela de pressão CLOCK/ROCHEDO PANELA Basica 9295307078 4L Prateado - 1 unidade" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-65%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Panela de pressão CLOCK/ROCHEDO PANELA Basica 9295307078 4L Prateado - 1 unidade</h3>
+        <div class="price"><span class="old">R$ 299,00</span><span class="new">R$ 104,00</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/1zkaW9d" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_944458-MLB105918078522_022026-F-kit4-saco-organizador-edredon-cobertor-multiuso-dobravel-90l.webp" alt="Kit4 Saco Organizador Edredon Cobertor Multiuso Dobrável 90l Cinza" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-47%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Kit4 Saco Organizador Edredon Cobertor Multiuso Dobrável 90l Cinza</h3>
+        <div class="price"><span class="old">R$ 104,60</span><span class="new">R$ 55,49</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/2K9x19u" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_641899-MLA83273082488_042025-F.webp" alt="Máscara Para Cílios Boca Rosa Beauty" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-40%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Máscara Para Cílios Boca Rosa Beauty</h3>
+        <div class="price"><span class="old">R$ 59,90</span><span class="new">R$ 36,01</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/2fY9iQP" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_838096-MLB122288176691_112026-F-bermuda-jeans-baggy-grafite-modelagem-oversized-estilo.webp" alt="Bermuda Jeans Baggy Grafite Modelagem Oversized Estilo Baggy Grafite 44" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-31%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Bermuda Jeans Baggy Grafite Modelagem Oversized Estilo Baggy Grafite 44</h3>
+        <div class="price"><span class="old">R$ 90,00</span><span class="new">R$ 62,00</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/19X2Vym" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_988192-MLA116411932758_092026-F.webp" alt="Varal Dobrável De Chão Vertical 3 Andares De Roupas Grande com Rodinha Resistente até 40kg Durável Starhouse" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-50%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Varal Dobrável De Chão Vertical 3 Andares De Roupas Grande com Rodinha Resistente até 40kg Durável Starhouse</h3>
+        <div class="price"><span class="old">R$ 139,90</span><span class="new">R$ 69,70</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/2skdEsf" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_889120-MLB122797650765_112026-F-console-portatio-game-stick-m15-4k-hdmi-2-controles-sem-fio.webp" alt="Console Portátio Game Stick M15 4k Hdmi 2 Controles Sem Fio Branco" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-55%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Console Portátio Game Stick M15 4k Hdmi 2 Controles Sem Fio Branco</h3>
+        <div class="price"><span class="old">R$ 399,99</span><span class="new">R$ 179,99</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/1z2Tsz4" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_711205-MLA121462991423_112026-F.webp" alt="Lavadora Lava Jato Portátil De Alta Pressão Com 2 Baterias Preto 127/220v 50hz/60hz Sensacional" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-61%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Lavadora Lava Jato Portátil De Alta Pressão Com 2 Baterias Preto 127/220v 50hz/60hz Sensacional</h3>
+        <div class="price"><span class="old">R$ 234,90</span><span class="new">R$ 91,98</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/2wwYjPS" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_694497-MLB122985938961_122026-F.webp" alt="Jogo 6 Taças Vidro Diamond 340ml Conjunto Mesa Posta Água Suco Cozinha" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-16%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Jogo 6 Taças Vidro Diamond 340ml Conjunto Mesa Posta Água Suco Cozinha</h3>
+        <div class="price"><span class="old">R$ 44,00</span><span class="new">R$ 36,84</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/1XxCV6R" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_958648-MLB118923366821_102026-F-bolsa-portatil-puma-phase-portable-puma.webp" alt="Bolsa Portátil Puma Phase Portable Puma Preto" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-46%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Bolsa Portátil Puma Phase Portable Puma Preto</h3>
+        <div class="price"><span class="old">R$ 129,99</span><span class="new">R$ 69,99</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/12be5jL" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_660718-MLA99503122958_112025-F.webp" alt="Parafusadeira Furadeira De Impacto A Bateria 21V 3/8” Bivolt 1400 Rpm Com Acessórios E Maleta TB-21P" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-62%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Parafusadeira Furadeira De Impacto A Bateria 21V 3/8” Bivolt 1400 Rpm Com Acessórios E Maleta TB-21P</h3>
+        <div class="price"><span class="old">R$ 259,90</span><span class="new">R$ 99,90</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/15EXqaW" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_897199-MLB115750483166_092026-F-jogo-de-potes-de-vidro-canelado-com-tampa-para-mantimentos.webp" alt="Jogo De Potes De Vidro Canelado Com Tampa Para Mantimentos Branco" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-45%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Jogo De Potes De Vidro Canelado Com Tampa Para Mantimentos Branco</h3>
+        <div class="price"><span class="old">R$ 59,90</span><span class="new">R$ 32,90</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/2SMfTEU" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_936971-MLB120767439805_112026-F-nivel-laser-12-linhas-verde-30m-recarregavel-c-controle-pro.webp" alt="Nível Laser 12 Linhas Verde 30m Recarregável C/ Controle Pro" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-51%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Nível Laser 12 Linhas Verde 30m Recarregável C/ Controle Pro</h3>
+        <div class="price"><span class="old">R$ 386,38</span><span class="new">R$ 188,00</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/231MKRq" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_603074-MLA118523453979_092026-F.webp" alt="Kit Brow Lamination Lash Lifting Master Premium Passos 1 e 2 Pro Curl" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-45%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Kit Brow Lamination Lash Lifting Master Premium Passos 1 e 2 Pro Curl</h3>
+        <div class="price"><span class="old">R$ 339,90</span><span class="new">R$ 185,94</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/1FHwo3D" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_999097-MLB118913149449_102026-F.webp" alt="Limpa Air Fryer Spray 500ml Dissolve Gordura Desincrustante (Provita)" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-27%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Limpa Air Fryer Spray 500ml Dissolve Gordura Desincrustante (Provita)</h3>
+        <div class="price"><span class="old">R$ 29,90</span><span class="new">R$ 21,90</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://meli.la/18Wy9Lz" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_725334-MLB1027332403-M.webp" alt="Kit Jogo De Soquete Catraca 1/4 Com 46 Peças Aço Maleta Novo" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-49%</span><span class="when">hoje, 23:52</span></div>
+        <h3>Kit Jogo De Soquete Catraca 1/4 Com 46 Peças Aço Maleta Novo</h3>
+        <div class="price"><span class="old">R$ 48,20</span><span class="new">R$ 24,64</span></div>
+        <div class="tags"><span class="loja">Mercado Livre</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/1CWjgPF3r" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820m9-mtdlop9e6uww53" alt="Toalha de Banho Extra Grande 90x170cm Felpuda Macia Alta Absorção Secagem Rápida Toalha de Praia" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-52%</span><span class="when">hoje, 21:26</span></div>
+        <h3>Toalha de Banho Extra Grande 90x170cm Felpuda Macia Alta Absorção Secagem Rápida Toalha de Praia</h3>
+        <div class="price"><span class="old">R$ 119,98</span><span class="new">R$ 57,97</span></div>
+        <div class="tags"><span class="loja">Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/W8nKbNL2u" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-82595-mt64lsvx7keh8c" alt="Porta Alho com Tampa Removível - Organizador de Cozinha Ventilado P e G" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-53%</span><span class="when">hoje, 21:26</span></div>
+        <h3>Porta Alho com Tampa Removível - Organizador de Cozinha Ventilado P e G</h3>
+        <div class="price"><span class="old">R$ 89,90</span><span class="new">R$ 41,90</span></div>
+        <div class="tags"><span class="loja">Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/AAJIqMmXQk" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820m3-mth3pjzfkohu61" alt="Kit 3 Prateleira de Canto Vidro Porta Shampoo Organizador Objetos Para Banheiro Cozinha e Lavanderia" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-28%</span><span class="when">hoje, 21:26</span></div>
+        <h3>Kit 3 Prateleira de Canto Vidro Porta Shampoo Organizador Objetos Para Banheiro Cozinha e Lavanderia</h3>
+        <div class="price"><span class="old">R$ 24,55</span><span class="new">R$ 17,67</span></div>
+        <div class="tags"><span class="loja">Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/AKcj2flu5l" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-82588-mtzmpl17u3gq4b" alt="Limpador em Pó CIF Limpeza Profissional 2,4kg Limpeza Pesada" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-33%</span><span class="when">hoje, 21:26</span></div>
+        <h3>Limpador em Pó CIF Limpeza Profissional 2,4kg Limpeza Pesada</h3>
+        <div class="price"><span class="old">R$ 39,90</span><span class="new">R$ 26,90</span></div>
+        <div class="tags"><span class="loja">Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/AUw9EylGkm" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820le-mtrha87hqgoydd" alt="Jogo de Facas de Cozinha 8 Peças Genebra Corte Navalha Antiaderente Premium" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-70%</span><span class="when">hoje, 21:26</span></div>
+        <h3>Jogo de Facas de Cozinha 8 Peças Genebra Corte Navalha Antiaderente Premium</h3>
+        <div class="price"><span class="old">R$ 99,99</span><span class="new">R$ 29,99</span></div>
+        <div class="tags"><span class="loja">Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/9KkBqppi7X" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-824jg-mpl080xhijgsae" alt="Mangueira De LED Solar Pisca Pisca Impermeável Cordão Luz Para Jardim Quintal Natal 50-300LED" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-45%</span><span class="when">hoje, 21:26</span></div>
+        <h3>Mangueira De LED Solar Pisca Pisca Impermeável Cordão Luz Para Jardim Quintal Natal 50-300LED</h3>
+        <div class="price"><span class="old">R$ 85,88</span><span class="new">R$ 47,24</span></div>
+        <div class="tags"><span class="loja">Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/9V3c38p4mY" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820l4-mtphrjwhqj29ab" alt="Cortina Decorativa Sublimada Natal Papai Noel Rena Boneco de Neve Árvore Presentes Quarto Infantil Janela Natalina" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-21%</span><span class="when">hoje, 21:26</span></div>
+        <h3>Cortina Decorativa Sublimada Natal Papai Noel Rena Boneco de Neve Árvore Presentes Quarto Infantil Janela Natalina</h3>
+        <div class="price"><span class="old">R$ 99,90</span><span class="new">R$ 78,93</span></div>
+        <div class="tags"><span class="loja">Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/9fN2FRoRRZ" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-7r98o-ln294i2qa7nn2f" alt="Limpa Tênis Spray Premium Provita Limpeza Profunda 500ml." loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-7%</span><span class="when">hoje, 21:26</span></div>
+        <h3>Limpa Tênis Spray Premium Provita Limpeza Profunda 500ml.</h3>
+        <div class="price"><span class="old">R$ 23,50</span><span class="new">R$ 21,80</span></div>
+        <div class="tags"><span class="loja">Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/9pgSRkno6a" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820l4-mogsmirhem111b" alt="Kit Para Cantinho Do Café Mdf Escrita Decoração Cozinha Cafe" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-58%</span><span class="when">hoje, 21:26</span></div>
+        <h3>Kit Para Cantinho Do Café Mdf Escrita Decoração Cozinha Cafe</h3>
+        <div class="price"><span class="old">R$ 40,00</span><span class="new">R$ 16,90</span></div>
+        <div class="tags"><span class="loja">Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/8fUV3bsFTL" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820m9-mr0aek94i8lh7e" alt="Kit 30 Esponjas Lava Louça Bucha de Cozinha Esponja de Limpeza Multiuso" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-43%</span><span class="when">hoje, 21:26</span></div>
+        <h3>Kit 30 Esponjas Lava Louça Bucha de Cozinha Esponja de Limpeza Multiuso</h3>
+        <div class="price"><span class="old">R$ 34,90</span><span class="new">R$ 19,89</span></div>
+        <div class="tags"><span class="loja">Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/8pnvFurc8M" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820le-mvofpbv08qgwb4" alt="Lanterna Profissional Holofote de acampamento LED portátil Recarregável Brilho ajustável disponível" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-68%</span><span class="when">hoje, 21:26</span></div>
+        <h3>Lanterna Profissional Holofote de acampamento LED portátil Recarregável Brilho ajustável disponível</h3>
+        <div class="price"><span class="old">R$ 80,00</span><span class="new">R$ 25,99</span></div>
+        <div class="tags"><span class="loja">Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/9AQleWqLSO" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820le-mrrlpmkrj3lx3d" alt="Pegador com Escorredor em Aço Inox Multifuncional para Frituras Alimentos Cozinha" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-78%</span><span class="when">hoje, 21:26</span></div>
+        <h3>Pegador com Escorredor em Aço Inox Multifuncional para Frituras Alimentos Cozinha</h3>
+        <div class="price"><span class="old">R$ 58,00</span><span class="new">R$ 12,80</span></div>
+        <div class="tags"><span class="loja">Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/8AYESgu9UA" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-7rfg5-m94otf58x4wl55" alt="Tênis Sapatênis Masculino Casual Trabalho Social Dia a Dia Jaca Qualidade" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-24%</span><span class="when">hoje, 21:26</span></div>
+        <h3>Tênis Sapatênis Masculino Casual Trabalho Social Dia a Dia Jaca Qualidade</h3>
+        <div class="price"><span class="old">R$ 79,90</span><span class="new">R$ 60,90</span></div>
+        <div class="tags"><span class="loja">Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/8KreeztW9B" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820li-mqoyzeakd7nm1f" alt="500G SEMENTES GRAMA ESMERALDA" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-50%</span><span class="when">hoje, 21:26</span></div>
+        <h3>500G SEMENTES GRAMA ESMERALDA</h3>
+        <div class="price"><span class="old">R$ 49,99</span><span class="new">R$ 25,00</span></div>
+        <div class="tags"><span class="loja">Shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/1CWjgPF3r" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820m9-mtdlop9e6uww53" alt="Toalha de Banho Extra Grande 90x170cm Felpuda Macia Alta Absorção Secagem Rápida Toalha de Praia" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-52%</span><span class="when">hoje, 21:22</span></div>
+        <h3>Toalha de Banho Extra Grande 90x170cm Felpuda Macia Alta Absorção Secagem Rápida Toalha de Praia</h3>
+        <div class="price"><span class="old">R$ 119,98</span><span class="new">R$ 57,97</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/W8nKbNL2u" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-82595-mt64lsvx7keh8c" alt="Porta Alho com Tampa Removível - Organizador de Cozinha Ventilado P e G" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-53%</span><span class="when">hoje, 21:22</span></div>
+        <h3>Porta Alho com Tampa Removível - Organizador de Cozinha Ventilado P e G</h3>
+        <div class="price"><span class="old">R$ 89,90</span><span class="new">R$ 41,90</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/AAJIqMmXQk" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820m3-mth3pjzfkohu61" alt="Kit 3 Prateleira de Canto Vidro Porta Shampoo Organizador Objetos Para Banheiro Cozinha e Lavanderia" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-28%</span><span class="when">hoje, 21:22</span></div>
+        <h3>Kit 3 Prateleira de Canto Vidro Porta Shampoo Organizador Objetos Para Banheiro Cozinha e Lavanderia</h3>
+        <div class="price"><span class="old">R$ 24,55</span><span class="new">R$ 17,67</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/AKcj2flu5l" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-82588-mtzmpl17u3gq4b" alt="Limpador em Pó CIF Limpeza Profissional 2,4kg Limpeza Pesada" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-33%</span><span class="when">hoje, 21:22</span></div>
+        <h3>Limpador em Pó CIF Limpeza Profissional 2,4kg Limpeza Pesada</h3>
+        <div class="price"><span class="old">R$ 39,90</span><span class="new">R$ 26,90</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/AUw9EylGkm" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820le-mtrha87hqgoydd" alt="Jogo de Facas de Cozinha 8 Peças Genebra Corte Navalha Antiaderente Premium" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-70%</span><span class="when">hoje, 21:22</span></div>
+        <h3>Jogo de Facas de Cozinha 8 Peças Genebra Corte Navalha Antiaderente Premium</h3>
+        <div class="price"><span class="old">R$ 99,99</span><span class="new">R$ 29,99</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/9KkBqppi7X" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-824jg-mpl080xhijgsae" alt="Mangueira De LED Solar Pisca Pisca Impermeável Cordão Luz Para Jardim Quintal Natal 50-300LED" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-45%</span><span class="when">hoje, 21:22</span></div>
+        <h3>Mangueira De LED Solar Pisca Pisca Impermeável Cordão Luz Para Jardim Quintal Natal 50-300LED</h3>
+        <div class="price"><span class="old">R$ 85,88</span><span class="new">R$ 47,24</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/9V3c38p4mY" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820l4-mtphrjwhqj29ab" alt="Cortina Decorativa Sublimada Natal Papai Noel Rena Boneco de Neve Árvore Presentes Quarto Infantil Janela Natalina" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-21%</span><span class="when">hoje, 21:22</span></div>
+        <h3>Cortina Decorativa Sublimada Natal Papai Noel Rena Boneco de Neve Árvore Presentes Quarto Infantil Janela Natalina</h3>
+        <div class="price"><span class="old">R$ 99,90</span><span class="new">R$ 78,93</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/9fN2FRoRRZ" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-7r98o-ln294i2qa7nn2f" alt="Limpa Tênis Spray Premium Provita Limpeza Profunda 500ml." loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-7%</span><span class="when">hoje, 21:22</span></div>
+        <h3>Limpa Tênis Spray Premium Provita Limpeza Profunda 500ml.</h3>
+        <div class="price"><span class="old">R$ 23,50</span><span class="new">R$ 21,80</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/9pgSRkno6a" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820l4-mogsmirhem111b" alt="Kit Para Cantinho Do Café Mdf Escrita Decoração Cozinha Cafe" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-58%</span><span class="when">hoje, 21:22</span></div>
+        <h3>Kit Para Cantinho Do Café Mdf Escrita Decoração Cozinha Cafe</h3>
+        <div class="price"><span class="old">R$ 40,00</span><span class="new">R$ 16,90</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/8fUV3bsFTL" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820m9-mr0aek94i8lh7e" alt="Kit 30 Esponjas Lava Louça Bucha de Cozinha Esponja de Limpeza Multiuso" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-43%</span><span class="when">hoje, 21:22</span></div>
+        <h3>Kit 30 Esponjas Lava Louça Bucha de Cozinha Esponja de Limpeza Multiuso</h3>
+        <div class="price"><span class="old">R$ 34,90</span><span class="new">R$ 19,89</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/8pnvFurc8M" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820le-mvofpbv08qgwb4" alt="Lanterna Profissional Holofote de acampamento LED portátil Recarregável Brilho ajustável disponível" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-68%</span><span class="when">hoje, 21:22</span></div>
+        <h3>Lanterna Profissional Holofote de acampamento LED portátil Recarregável Brilho ajustável disponível</h3>
+        <div class="price"><span class="old">R$ 80,00</span><span class="new">R$ 25,99</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/9AQleWqLSO" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820le-mrrlpmkrj3lx3d" alt="Pegador com Escorredor em Aço Inox Multifuncional para Frituras Alimentos Cozinha" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-78%</span><span class="when">hoje, 21:22</span></div>
+        <h3>Pegador com Escorredor em Aço Inox Multifuncional para Frituras Alimentos Cozinha</h3>
+        <div class="price"><span class="old">R$ 58,00</span><span class="new">R$ 12,80</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/8AYESgu9UA" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-7rfg5-m94otf58x4wl55" alt="Tênis Sapatênis Masculino Casual Trabalho Social Dia a Dia Jaca Qualidade" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-24%</span><span class="when">hoje, 21:22</span></div>
+        <h3>Tênis Sapatênis Masculino Casual Trabalho Social Dia a Dia Jaca Qualidade</h3>
+        <div class="price"><span class="old">R$ 79,90</span><span class="new">R$ 60,90</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/8KreeztW9B" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820li-mqoyzeakd7nm1f" alt="500G SEMENTES GRAMA ESMERALDA" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-50%</span><span class="when">hoje, 21:22</span></div>
+        <h3>500G SEMENTES GRAMA ESMERALDA</h3>
+        <div class="price"><span class="old">R$ 49,99</span><span class="new">R$ 25,00</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/1CWjgPF3r" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820m9-mtdlop9e6uww53" alt="Toalha de Banho Extra Grande 90x170cm Felpuda Macia Alta Absorção Secagem Rápida Toalha de Praia" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-52%</span><span class="when">hoje, 21:20</span></div>
+        <h3>Toalha de Banho Extra Grande 90x170cm Felpuda Macia Alta Absorção Secagem Rápida Toalha de Praia</h3>
+        <div class="price"><span class="old">R$ 119,98</span><span class="new">R$ 57,97</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/W8nKbNL2u" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-82595-mt64lsvx7keh8c" alt="Porta Alho com Tampa Removível - Organizador de Cozinha Ventilado P e G" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-53%</span><span class="when">hoje, 21:20</span></div>
+        <h3>Porta Alho com Tampa Removível - Organizador de Cozinha Ventilado P e G</h3>
+        <div class="price"><span class="old">R$ 89,90</span><span class="new">R$ 41,90</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/AAJIqMmXQk" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820m3-mth3pjzfkohu61" alt="Kit 3 Prateleira de Canto Vidro Porta Shampoo Organizador Objetos Para Banheiro Cozinha e Lavanderia" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-28%</span><span class="when">hoje, 21:20</span></div>
+        <h3>Kit 3 Prateleira de Canto Vidro Porta Shampoo Organizador Objetos Para Banheiro Cozinha e Lavanderia</h3>
+        <div class="price"><span class="old">R$ 24,55</span><span class="new">R$ 17,67</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/AKcj2flu5l" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-82588-mtzmpl17u3gq4b" alt="Limpador em Pó CIF Limpeza Profissional 2,4kg Limpeza Pesada" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-33%</span><span class="when">hoje, 21:20</span></div>
+        <h3>Limpador em Pó CIF Limpeza Profissional 2,4kg Limpeza Pesada</h3>
+        <div class="price"><span class="old">R$ 39,90</span><span class="new">R$ 26,90</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/AUw9EylGkm" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820le-mtrha87hqgoydd" alt="Jogo de Facas de Cozinha 8 Peças Genebra Corte Navalha Antiaderente Premium" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-70%</span><span class="when">hoje, 21:20</span></div>
+        <h3>Jogo de Facas de Cozinha 8 Peças Genebra Corte Navalha Antiaderente Premium</h3>
+        <div class="price"><span class="old">R$ 99,99</span><span class="new">R$ 29,99</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/9KkBqppi7X" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-824jg-mpl080xhijgsae" alt="Mangueira De LED Solar Pisca Pisca Impermeável Cordão Luz Para Jardim Quintal Natal 50-300LED" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-45%</span><span class="when">hoje, 21:20</span></div>
+        <h3>Mangueira De LED Solar Pisca Pisca Impermeável Cordão Luz Para Jardim Quintal Natal 50-300LED</h3>
+        <div class="price"><span class="old">R$ 85,88</span><span class="new">R$ 47,24</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/9V3c38p4mY" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820l4-mtphrjwhqj29ab" alt="Cortina Decorativa Sublimada Natal Papai Noel Rena Boneco de Neve Árvore Presentes Quarto Infantil Janela Natalina" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-21%</span><span class="when">hoje, 21:20</span></div>
+        <h3>Cortina Decorativa Sublimada Natal Papai Noel Rena Boneco de Neve Árvore Presentes Quarto Infantil Janela Natalina</h3>
+        <div class="price"><span class="old">R$ 99,90</span><span class="new">R$ 78,93</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/9fN2FRoRRZ" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-7r98o-ln294i2qa7nn2f" alt="Limpa Tênis Spray Premium Provita Limpeza Profunda 500ml." loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-7%</span><span class="when">hoje, 21:20</span></div>
+        <h3>Limpa Tênis Spray Premium Provita Limpeza Profunda 500ml.</h3>
+        <div class="price"><span class="old">R$ 23,50</span><span class="new">R$ 21,80</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/9pgSRkno6a" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820l4-mogsmirhem111b" alt="Kit Para Cantinho Do Café Mdf Escrita Decoração Cozinha Cafe" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-58%</span><span class="when">hoje, 21:20</span></div>
+        <h3>Kit Para Cantinho Do Café Mdf Escrita Decoração Cozinha Cafe</h3>
+        <div class="price"><span class="old">R$ 40,00</span><span class="new">R$ 16,90</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/8fUV3bsFTL" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820m9-mr0aek94i8lh7e" alt="Kit 30 Esponjas Lava Louça Bucha de Cozinha Esponja de Limpeza Multiuso" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-43%</span><span class="when">hoje, 21:20</span></div>
+        <h3>Kit 30 Esponjas Lava Louça Bucha de Cozinha Esponja de Limpeza Multiuso</h3>
+        <div class="price"><span class="old">R$ 34,90</span><span class="new">R$ 19,89</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/8pnvFurc8M" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820le-mvofpbv08qgwb4" alt="Lanterna Profissional Holofote de acampamento LED portátil Recarregável Brilho ajustável disponível" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-68%</span><span class="when">hoje, 21:20</span></div>
+        <h3>Lanterna Profissional Holofote de acampamento LED portátil Recarregável Brilho ajustável disponível</h3>
+        <div class="price"><span class="old">R$ 80,00</span><span class="new">R$ 25,99</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/9AQleWqLSO" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820le-mrrlpmkrj3lx3d" alt="Pegador com Escorredor em Aço Inox Multifuncional para Frituras Alimentos Cozinha" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-78%</span><span class="when">hoje, 21:20</span></div>
+        <h3>Pegador com Escorredor em Aço Inox Multifuncional para Frituras Alimentos Cozinha</h3>
+        <div class="price"><span class="old">R$ 58,00</span><span class="new">R$ 12,80</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/8AYESgu9UA" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/sg-11134201-7rfg5-m94otf58x4wl55" alt="Tênis Sapatênis Masculino Casual Trabalho Social Dia a Dia Jaca Qualidade" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-24%</span><span class="when">hoje, 21:20</span></div>
+        <h3>Tênis Sapatênis Masculino Casual Trabalho Social Dia a Dia Jaca Qualidade</h3>
+        <div class="price"><span class="old">R$ 79,90</span><span class="new">R$ 60,90</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/8KreeztW9B" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://cf.shopee.com.br/file/br-11134207-820li-mqoyzeakd7nm1f" alt="500G SEMENTES GRAMA ESMERALDA" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-50%</span><span class="when">hoje, 21:20</span></div>
+        <h3>500G SEMENTES GRAMA ESMERALDA</h3>
+        <div class="price"><span class="old">R$ 49,99</span><span class="new">R$ 25,00</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/3B9YKT3A38" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-82595-mt64lsvx7keh8c" alt="Porta Alho com Tampa Removível - Organizador de Cozinha Ventilado P e G" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-53%</span><span class="when">hoje, 19:26</span></div>
+        <h3>Porta Alho com Tampa Removível - Organizador de Cozinha Ventilado P e G</h3>
+        <div class="price"><span class="old">R$ 89,90</span><span class="new">R$ 41,90</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/2gDHjY5441" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820m7-mserp2lb0dmvfb" alt="Revestimento Ripado Autocolante de EVA Flexivel Rolo" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-45%</span><span class="when">hoje, 19:26</span></div>
+        <h3>Revestimento Ripado Autocolante de EVA Flexivel Rolo</h3>
+        <div class="price"><span class="old">R$ 65,00</span><span class="new">R$ 35,80</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/2qWhvr4Qj2" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820le-mpazvoqp3cp1c1" alt="Picador de Legumes Frutas Batata Palito Frita Cabrita Cortador Em Cubos Prático Leve Industrial" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-21%</span><span class="when">hoje, 19:26</span></div>
+        <h3>Picador de Legumes Frutas Batata Palito Frita Cabrita Cortador Em Cubos Prático Leve Industrial</h3>
+        <div class="price"><span class="old">R$ 46,45</span><span class="new">R$ 36,48</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/7fbxgjm1ux" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-824gu-mf6j6raru3gq45" alt="Kit 2 Suporte Para Armazenamento De Facas Ganchos Talheres Utensílios De Cozinha De aço carbono" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-88%</span><span class="when">hoje, 19:26</span></div>
+        <h3>Kit 2 Suporte Para Armazenamento De Facas Ganchos Talheres Utensílios De Cozinha De aço carbono</h3>
+        <div class="price"><span class="old">R$ 168,00</span><span class="new">R$ 20,70</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/7pvNt2lOZy" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://down-br.img.susercontent.com/file/cn-11134207-820l4-mes9u4cftq0z66" alt="Escorredor De Pratos Preto Em Aço Inoxidável Com 3 Camadas" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-52%</span><span class="when">hoje, 19:26</span></div>
+        <h3>Escorredor De Pratos Preto Em Aço Inoxidável Com 3 Camadas</h3>
+        <div class="price"><span class="old">R$ 164,89</span><span class="new">R$ 79,90</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/7VIXUQmfFs" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-8259q-mr7m7k1bahvke9" alt="Jogo De Lixeira Inox 9L Tampa Click para Cozinha Banheiro | 1 ou Kit 2 Unidades Moderna Premium" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-45%</span><span class="when">hoje, 19:26</span></div>
+        <h3>Jogo De Lixeira Inox 9L Tampa Click para Cozinha Banheiro | 1 ou Kit 2 Unidades Moderna Premium</h3>
+        <div class="price"><span class="old">R$ 59,90</span><span class="new">R$ 32,99</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/70MGtVoZGl" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-81zvk-mik9ovwbhszk62" alt="Carregador Portátil Mini Power Bank 10000mAh Com 02 Saídas Tipo-C / Lightning" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-45%</span><span class="when">hoje, 19:26</span></div>
+        <h3>Carregador Portátil Mini Power Bank 10000mAh Com 02 Saídas Tipo-C / Lightning</h3>
+        <div class="price"><span class="old">R$ 58,00</span><span class="new">R$ 31,99</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/7Afh5onvvm" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820l6-mq3cxronsfepec" alt="Capa Para Banco de Carro Couro Impermeável Universal Automotivo Premium" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-57%</span><span class="when">hoje, 19:26</span></div>
+        <h3>Capa Para Banco de Carro Couro Impermeável Universal Automotivo Premium</h3>
+        <div class="price"><span class="old">R$ 139,90</span><span class="new">R$ 59,89</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/6fjQUtppwf" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820m1-mtqpv2xp7ev54a" alt="Kit Xicaras / Canecas Porcelana Rosa 120ml C/ Pires De Madeira Redondo Gratidão Spot" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-6%</span><span class="when">hoje, 19:26</span></div>
+        <h3>Kit Xicaras / Canecas Porcelana Rosa 120ml C/ Pires De Madeira Redondo Gratidão Spot</h3>
+        <div class="price"><span class="old">R$ 40,84</span><span class="new">R$ 38,39</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/6q2qhCpCbg" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-81z1k-mdyq149xuwarff" alt="Limpador de óculos/limpador de óculos portátil ultramacio multifuncional/pano de microfibra/escova macia de limpeza" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-21%</span><span class="when">hoje, 19:26</span></div>
+        <h3>Limpador de óculos/limpador de óculos portátil ultramacio multifuncional/pano de microfibra/escova macia de limpeza</h3>
+        <div class="price"><span class="old">R$ 9,99</span><span class="new">R$ 7,88</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/6VQ0IaqTHa" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820l7-ms5uz420av4700" alt="Liquidificador Elétrico Portátil Multifuncional 10 Lâminas 2 Velocidades com Jarra de 600ml para Sucos Vitaminas e Fruta" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-66%</span><span class="when">hoje, 19:26</span></div>
+        <h3>Liquidificador Elétrico Portátil Multifuncional 10 Lâminas 2 Velocidades com Jarra de 600ml para Sucos Vitaminas e Fruta</h3>
+        <div class="price"><span class="old">R$ 228,00</span><span class="new">R$ 76,99</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/5fqtJ3tdyN" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820mf-mu3sumfeuio007" alt="Kit 3 Luminaria de emergencia 30 leds 2W Branco Frio" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-68%</span><span class="when">hoje, 19:26</span></div>
+        <h3>Kit 3 Luminaria de emergencia 30 leds 2W Branco Frio</h3>
+        <div class="price"><span class="old">R$ 132,90</span><span class="new">R$ 41,90</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+    <a class="card" href="https://s.shopee.com.br/5qAJVMt0dO" target="_blank" rel="noopener noreferrer">
+      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-825b4-mqx2m3g91ywx9a" alt="Cesto Organizador Dobrável Empilhável para Guarda-Roupa com Acesso Deslizante Heemli" loading="lazy"></div>
+      <div class="corpo">
+        <div class="linha1"><span class="off">-60%</span><span class="when">hoje, 19:26</span></div>
+        <h3>Cesto Organizador Dobrável Empilhável para Guarda-Roupa com Acesso Deslizante Heemli</h3>
+        <div class="price"><span class="old">R$ 137,48</span><span class="new">R$ 54,98</span></div>
+        <div class="tags"><span class="loja">shopee</span></div>
+      </div>
+    </a>
+  </section>
 
-    <article class="card"
-      data-loja="amazon"
-      data-titulo="arvore de natal 120cm, arvore de natal luxo grande 500 galhos, com neve arvore, árvore de natal artificial com base de ferro reforçada, natal decoração para casa, escritório e loja"
-      data-modal-titulo="Arvore de Natal 120CM, Arvore de Natal Luxo Grande 500 Galhos, Com Neve Arvore, Árvore de Natal Artificial com Base de Ferro Reforçada, Natal Decoração para Casa, Escritório e Loja"
-      data-modal-loja="Amazon"
-      data-modal-preco-novo="R$ 125,00"
-      data-modal-preco-antigo="R$ 179,99"
-      data-modal-off="-31%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom="10OFFAMAZON"
-      data-modal-selo=""
-      data-modal-imagem="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/711UVUfAtsL._AC_SL1254_.jpg"
-      data-modal-link="https://link.amazon/B05DKegRg"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/711UVUfAtsL._AC_SL1254_.jpg" alt="Arvore de Natal 120CM, Arvore de Natal Luxo Grande 500 Galhos, Com Neve Arvore, Árvore de Natal Artificial com Base de Ferro Reforçada, Natal Decoração para Casa, Escritório e Loja" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Amazon</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-31%</span><span class="when">hoje</span></div>
-          <h3>Arvore de Natal 120CM, Arvore de Natal Luxo Grande 500 Galhos, Com Neve Arvore, Árvore de Natal Artificial com Base de Ferro Reforçada, Natal Decoração para Casa, Escritório e Loja</h3>
-          <div class="price">
-            <span class="old">R$ 179,99</span>
-            <span class="new">R$ 125,00</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><button type="button" class="coupon js-copiar" data-cupom="10OFFAMAZON" title="Clique para copiar o cupom">🏷️ 10OFFAMAZON</button><span class="loja">Amazon</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="amazon"
-      data-titulo="estrela para topo de árvore de natal dourada brilhante | acabamento dourado, design em arame, decoração natalina, base em mola, detalhes com pérolas"
-      data-modal-titulo="Estrela para Topo de Árvore de Natal Dourada Brilhante | Acabamento Dourado, Design em Arame, Decoração Natalina, Base em Mola, Detalhes com Pérolas"
-      data-modal-loja="Amazon"
-      data-modal-preco-novo="R$ 28,13"
-      data-modal-preco-antigo="R$ 32,90"
-      data-modal-off="-14%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom="10OFFAMAZON"
-      data-modal-selo="Oferta"
-      data-modal-imagem="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71lIb-89obL._AC_SL1216_.jpg"
-      data-modal-link="https://link.amazon/B03VBsvnz"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71lIb-89obL._AC_SL1216_.jpg" alt="Estrela para Topo de Árvore de Natal Dourada Brilhante | Acabamento Dourado, Design em Arame, Decoração Natalina, Base em Mola, Detalhes com Pérolas" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Amazon</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-14%</span><span class="when">hoje</span></div>
-          <h3>Estrela para Topo de Árvore de Natal Dourada Brilhante | Acabamento Dourado, Design em Arame, Decoração Natalina, Base em Mola, Detalhes com Pérolas</h3>
-          <div class="price">
-            <span class="old">R$ 32,90</span>
-            <span class="new">R$ 28,13</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="selo">🌊 Oferta</span><button type="button" class="coupon js-copiar" data-cupom="10OFFAMAZON" title="Clique para copiar o cupom">🏷️ 10OFFAMAZON</button><span class="loja">Amazon</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="amazon"
-      data-titulo="conjunto de presépio, 10 peças, decorações de natal de resina, presépio | estatuetas da sagrada família miniatura, minimalismo, boho, mesa, natal"
-      data-modal-titulo="Conjunto de presépio, 10 peças, decorações de Natal de resina, presépio | Estatuetas da Sagrada Família Miniatura, Minimalismo, Boho, Mesa, Natal"
-      data-modal-loja="Amazon"
-      data-modal-preco-novo="R$ 29,73"
-      data-modal-preco-antigo="R$ 33,26"
-      data-modal-off="-11%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo=""
-      data-modal-imagem="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61-JbBFzJGL._AC_SL1001_.jpg"
-      data-modal-link="https://link.amazon/B04sJXGRk"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61-JbBFzJGL._AC_SL1001_.jpg" alt="Conjunto de presépio, 10 peças, decorações de Natal de resina, presépio | Estatuetas da Sagrada Família Miniatura, Minimalismo, Boho, Mesa, Natal" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Amazon</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-11%</span><span class="when">hoje</span></div>
-          <h3>Conjunto de presépio, 10 peças, decorações de Natal de resina, presépio | Estatuetas da Sagrada Família Miniatura, Minimalismo, Boho, Mesa, Natal</h3>
-          <div class="price">
-            <span class="old">R$ 33,26</span>
-            <span class="new">R$ 29,73</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="loja">Amazon</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="amazon"
-      data-titulo="trenzinho 40cm madeira natal enfeite decoração estante mesa luxo"
-      data-modal-titulo="Trenzinho 40cm Madeira Natal Enfeite Decoração Estante Mesa Luxo"
-      data-modal-loja="Amazon"
-      data-modal-preco-novo="R$ 58,80"
-      data-modal-preco-antigo="R$ 61,90"
-      data-modal-off="-5%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom="10OFFAMAZON. Válido na sua primeira compra na Amazon"
-      data-modal-selo="Escolha da Amazon"
-      data-modal-imagem="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51CCUGxnyIL._AC_SL1200_.jpg"
-      data-modal-link="https://link.amazon/B0hpFOrR7"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51CCUGxnyIL._AC_SL1200_.jpg" alt="Trenzinho 40cm Madeira Natal Enfeite Decoração Estante Mesa Luxo" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Amazon</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-5%</span><span class="when">hoje</span></div>
-          <h3>Trenzinho 40cm Madeira Natal Enfeite Decoração Estante Mesa Luxo</h3>
-          <div class="price">
-            <span class="old">R$ 61,90</span>
-            <span class="new">R$ 58,80</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="selo">🌊 Escolha da Amazon</span><button type="button" class="coupon js-copiar" data-cupom="10OFFAMAZON. Válido na sua primeira compra na Amazon" title="Clique para copiar o cupom">🏷️ 10OFFAMAZON. Válido na sua primeira compra na Amazon</button><span class="loja">Amazon</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="mecado  livre"
-      data-titulo="babuche feminina mary jane sandália confortável verão"
-      data-modal-titulo="Babuche Feminina Mary Jane Sandália Confortável Verão"
-      data-modal-loja="Mecado  Livre"
-      data-modal-preco-novo="R$ 57,15"
-      data-modal-preco-antigo="R$ 79,00"
-      data-modal-off="-28%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo=""
-      data-modal-imagem="https://http2.mlstatic.com/D_NQ_NP_2X_874714-MLB121188599121_112026-F-babuche-feminina-mary-jane-sandalia-confortavel-verao.webp"
-      data-modal-link="https://meli.la/1Tahdm6"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_874714-MLB121188599121_112026-F-babuche-feminina-mary-jane-sandalia-confortavel-verao.webp" alt="Babuche Feminina Mary Jane Sandália Confortável Verão" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Mecado  Livre</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-28%</span><span class="when">hoje</span></div>
-          <h3>Babuche Feminina Mary Jane Sandália Confortável Verão</h3>
-          <div class="price">
-            <span class="old">R$ 79,00</span>
-            <span class="new">R$ 57,15</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="loja">Mecado  Livre</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="mercado livre"
-      data-titulo="babuche feminina tamanco plataforma confortável verão"
-      data-modal-titulo="Babuche Feminina Tamanco Plataforma Confortável Verão"
-      data-modal-loja="Mercado Livre"
-      data-modal-preco-novo="R$ 57,15"
-      data-modal-preco-antigo="R$ 79,00"
-      data-modal-off="-28%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo=""
-      data-modal-imagem="https://http2.mlstatic.com/D_NQ_NP_2X_627080-MLB120522881643_102026-F-babuche-feminina-tamanco-plataforma-confortavel-verao.webp"
-      data-modal-link="https://meli.la/1fQbYsD"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_627080-MLB120522881643_102026-F-babuche-feminina-tamanco-plataforma-confortavel-verao.webp" alt="Babuche Feminina Tamanco Plataforma Confortável Verão" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Mercado Livre</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-28%</span><span class="when">hoje</span></div>
-          <h3>Babuche Feminina Tamanco Plataforma Confortável Verão</h3>
-          <div class="price">
-            <span class="old">R$ 79,00</span>
-            <span class="new">R$ 57,15</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="loja">Mercado Livre</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="mercado livre"
-      data-titulo="carregador fonte usb-c 20w compativel com iphone tipo-c turbo adaptador branco - distribuidor autorizado"
-      data-modal-titulo="Carregador Fonte Usb-c 20w Compativel com iPhone Tipo-c Turbo Adaptador Branco - Distribuidor Autorizado"
-      data-modal-loja="Mercado Livre"
-      data-modal-preco-novo="R$ 144,22"
-      data-modal-preco-antigo="R$ 419,00"
-      data-modal-off="-66%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo="OFERTA IMPERDÍVEL"
-      data-modal-imagem="https://http2.mlstatic.com/D_NQ_NP_2X_964341-MLA117832794249_092026-F.webp"
-      data-modal-link="https://meli.la/2GLkyDF"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_964341-MLA117832794249_092026-F.webp" alt="Carregador Fonte Usb-c 20w Compativel com iPhone Tipo-c Turbo Adaptador Branco - Distribuidor Autorizado" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Mercado Livre</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-66%</span><span class="when">hoje</span></div>
-          <h3>Carregador Fonte Usb-c 20w Compativel com iPhone Tipo-c Turbo Adaptador Branco - Distribuidor Autorizado</h3>
-          <div class="price">
-            <span class="old">R$ 419,00</span>
-            <span class="new">R$ 144,22</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="selo">🌊 OFERTA IMPERDÍVEL</span><span class="loja">Mercado Livre</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="mercado livre"
-      data-titulo="starlink mini x internet via satélite com antena mini e roteador wi-fi 6"
-      data-modal-titulo="Starlink Mini X Internet Via Satélite Com Antena Mini E Roteador Wi-fi 6"
-      data-modal-loja="Mercado Livre"
-      data-modal-preco-novo="R$ 449,35"
-      data-modal-preco-antigo="R$ 599,00"
-      data-modal-off="-25%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo=""
-      data-modal-imagem="https://http2.mlstatic.com/D_NQ_NP_2X_695486-MLA118742018536_102026-F.webp"
-      data-modal-link="https://meli.la/123EK7c"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_695486-MLA118742018536_102026-F.webp" alt="Starlink Mini X Internet Via Satélite Com Antena Mini E Roteador Wi-fi 6" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Mercado Livre</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-25%</span><span class="when">hoje</span></div>
-          <h3>Starlink Mini X Internet Via Satélite Com Antena Mini E Roteador Wi-fi 6</h3>
-          <div class="price">
-            <span class="old">R$ 599,00</span>
-            <span class="new">R$ 449,35</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="loja">Mercado Livre</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="mercado livre"
-      data-titulo="ventilador oscilante de coluna ventisol 30cm turbo 6 pás preto"
-      data-modal-titulo="Ventilador Oscilante De Coluna Ventisol 30cm Turbo 6 Pás Preto"
-      data-modal-loja="Mercado Livre"
-      data-modal-preco-novo="R$ 184,90"
-      data-modal-preco-antigo="R$ 194,90"
-      data-modal-off="-5%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo=""
-      data-modal-imagem="https://http2.mlstatic.com/D_NQ_NP_2X_866766-MLA116256502055_082026-F.webp"
-      data-modal-link="https://meli.la/2dmqwxC"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_866766-MLA116256502055_082026-F.webp" alt="Ventilador Oscilante De Coluna Ventisol 30cm Turbo 6 Pás Preto" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Mercado Livre</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-5%</span><span class="when">hoje</span></div>
-          <h3>Ventilador Oscilante De Coluna Ventisol 30cm Turbo 6 Pás Preto</h3>
-          <div class="price">
-            <span class="old">R$ 194,90</span>
-            <span class="new">R$ 184,90</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="loja">Mercado Livre</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="mercado livre"
-      data-titulo="fone de ouvido soundcore by anker p20i graves poderosos e impactantes bluetooth 5.3 30h de reprodução resistência à água 2 mics ia para chamadas claras personalização de som via app cor preto"
-      data-modal-titulo="Fone De Ouvido Soundcore by Anker P20i Graves Poderosos e Impactantes Bluetooth 5.3 30H de Reprodução Resistência à Água 2 Mics IA para Chamadas Claras Personalização de Som via App Cor Preto"
-      data-modal-loja="Mercado Livre"
-      data-modal-preco-novo="R$ 120,00"
-      data-modal-preco-antigo="R$ 299,00"
-      data-modal-off="-60%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo="OFERTA RELÂMPAGO"
-      data-modal-imagem="https://http2.mlstatic.com/D_NQ_NP_2X_730568-MLA99983575997_112025-F.webp"
-      data-modal-link="https://meli.la/2Ar4oK5"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_730568-MLA99983575997_112025-F.webp" alt="Fone De Ouvido Soundcore by Anker P20i Graves Poderosos e Impactantes Bluetooth 5.3 30H de Reprodução Resistência à Água 2 Mics IA para Chamadas Claras Personalização de Som via App Cor Preto" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Mercado Livre</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-60%</span><span class="when">hoje</span></div>
-          <h3>Fone De Ouvido Soundcore by Anker P20i Graves Poderosos e Impactantes Bluetooth 5.3 30H de Reprodução Resistência à Água 2 Mics IA para Chamadas Claras Personalização de Som via App Cor Preto</h3>
-          <div class="price">
-            <span class="old">R$ 299,00</span>
-            <span class="new">R$ 120,00</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="selo">🌊 OFERTA RELÂMPAGO</span><span class="loja">Mercado Livre</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="mercado livre"
-      data-titulo="smart tv h5000f hd 32 polegadas 2025 preto samsung bivolt"
-      data-modal-titulo="Smart Tv H5000f Hd 32 Polegadas 2025 Preto Samsung Bivolt"
-      data-modal-loja="Mercado Livre"
-      data-modal-preco-novo="R$ 969,03"
-      data-modal-preco-antigo="R$ 1.499,00"
-      data-modal-off="-35%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo="OFERTA IMPERDÍVEL"
-      data-modal-imagem="https://http2.mlstatic.com/D_NQ_NP_2X_823546-MLA120091348209_102026-F.webp"
-      data-modal-link="https://meli.la/1jXjNbH"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_823546-MLA120091348209_102026-F.webp" alt="Smart Tv H5000f Hd 32 Polegadas 2025 Preto Samsung Bivolt" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Mercado Livre</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-35%</span><span class="when">hoje</span></div>
-          <h3>Smart Tv H5000f Hd 32 Polegadas 2025 Preto Samsung Bivolt</h3>
-          <div class="price">
-            <span class="old">R$ 1.499,00</span>
-            <span class="new">R$ 969,03</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="selo">🌊 OFERTA IMPERDÍVEL</span><span class="loja">Mercado Livre</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="mercado livre"
-      data-titulo="controle sem fio sony dualsense para playstation 5 cor branco cfi-zct1w"
-      data-modal-titulo="Controle Sem Fio Sony DualSense para PlayStation 5 Cor Branco CFI-ZCT1W"
-      data-modal-loja="Mercado Livre"
-      data-modal-preco-novo="R$ 379,05"
-      data-modal-preco-antigo="R$ 499,90"
-      data-modal-off="-24%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo="OFERTA IMPERDÍVEL"
-      data-modal-imagem="https://http2.mlstatic.com/D_NQ_NP_2X_968126-MLA119118481590_112026-F.webp"
-      data-modal-link="https://meli.la/349Swdc"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_968126-MLA119118481590_112026-F.webp" alt="Controle Sem Fio Sony DualSense para PlayStation 5 Cor Branco CFI-ZCT1W" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Mercado Livre</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-24%</span><span class="when">hoje</span></div>
-          <h3>Controle Sem Fio Sony DualSense para PlayStation 5 Cor Branco CFI-ZCT1W</h3>
-          <div class="price">
-            <span class="old">R$ 499,90</span>
-            <span class="new">R$ 379,05</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="selo">🌊 OFERTA IMPERDÍVEL</span><span class="loja">Mercado Livre</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="mercado livre"
-      data-titulo="fone de ouvido in ear soundcore da anker liberty 4 nc anc redução de ruído 98,5% cancelamento adaptativo bluetooth 5.3 drivers de 11mm áudio hi-res ldac 50h de bateria carregamento sem fio cor branco"
-      data-modal-titulo="Fone de Ouvido In Ear Soundcore da Anker Liberty 4 NC ANC Redução de Ruído 98,5% Cancelamento Adaptativo Bluetooth 5.3 Drivers de 11mm Áudio Hi-Res LDAC 50h de Bateria Carregamento Sem Fio Cor Branco"
-      data-modal-loja="Mercado Livre"
-      data-modal-preco-novo="R$ 389,00"
-      data-modal-preco-antigo="R$ 712,00"
-      data-modal-off="-45%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo=""
-      data-modal-imagem="https://http2.mlstatic.com/D_NQ_NP_2X_824617-MLA99382943570_112025-F.webp"
-      data-modal-link="https://meli.la/2Y1ENGK"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_824617-MLA99382943570_112025-F.webp" alt="Fone de Ouvido In Ear Soundcore da Anker Liberty 4 NC ANC Redução de Ruído 98,5% Cancelamento Adaptativo Bluetooth 5.3 Drivers de 11mm Áudio Hi-Res LDAC 50h de Bateria Carregamento Sem Fio Cor Branco" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Mercado Livre</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-45%</span><span class="when">hoje</span></div>
-          <h3>Fone de Ouvido In Ear Soundcore da Anker Liberty 4 NC ANC Redução de Ruído 98,5% Cancelamento Adaptativo Bluetooth 5.3 Drivers de 11mm Áudio Hi-Res LDAC 50h de Bateria Carregamento Sem Fio Cor Branco</h3>
-          <div class="price">
-            <span class="old">R$ 712,00</span>
-            <span class="new">R$ 389,00</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="loja">Mercado Livre</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="mercado livre"
-      data-titulo="smart tv pro lg 50&#x27;&#x27; 4k ultra hd ai 50un85c"
-      data-modal-titulo="Smart TV PRO LG 50&#x27;&#x27; 4K Ultra HD AI 50UN85C"
-      data-modal-loja="Mercado Livre"
-      data-modal-preco-novo="R$ 2.269,00"
-      data-modal-preco-antigo="R$ 2.910,50"
-      data-modal-off="-22%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo="MAIS VENDIDO"
-      data-modal-imagem="https://http2.mlstatic.com/D_NQ_NP_2X_837435-MLA116824598567_082026-F.webp"
-      data-modal-link="https://meli.la/2akw622"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_837435-MLA116824598567_082026-F.webp" alt="Smart TV PRO LG 50&#x27;&#x27; 4K Ultra HD AI 50UN85C" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Mercado Livre</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-22%</span><span class="when">hoje</span></div>
-          <h3>Smart TV PRO LG 50&#x27;&#x27; 4K Ultra HD AI 50UN85C</h3>
-          <div class="price">
-            <span class="old">R$ 2.910,50</span>
-            <span class="new">R$ 2.269,00</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="selo">🌊 MAIS VENDIDO</span><span class="loja">Mercado Livre</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="mercado livre"
-      data-titulo="apple iphone 15 (128 gb) - azul - distribuidor autorizado"
-      data-modal-titulo="Apple iPhone 15 (128 GB) - Azul - Distribuidor Autorizado"
-      data-modal-loja="Mercado Livre"
-      data-modal-preco-novo="R$ 3.693,60"
-      data-modal-preco-antigo="R$ 7.209,00"
-      data-modal-off="-49%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo="LOJA OFICIAL APPLE"
-      data-modal-imagem="https://http2.mlstatic.com/D_NQ_NP_2X_831434-MLA96401363339_102025-F.webp"
-      data-modal-link="https://meli.la/14trykm"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_831434-MLA96401363339_102025-F.webp" alt="Apple iPhone 15 (128 GB) - Azul - Distribuidor Autorizado" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Mercado Livre</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-49%</span><span class="when">hoje</span></div>
-          <h3>Apple iPhone 15 (128 GB) - Azul - Distribuidor Autorizado</h3>
-          <div class="price">
-            <span class="old">R$ 7.209,00</span>
-            <span class="new">R$ 3.693,60</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="selo">🌊 LOJA OFICIAL APPLE</span><span class="loja">Mercado Livre</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="mercado livre"
-      data-titulo="smartwatch inteligente 2 pulseiras gps nfc notificações bluetooth chamadas masculino e feminino monitor saúde para treinos e academia s11 max ultra slim display 46mm relógio digital eletromind preto"
-      data-modal-titulo="Smartwatch Inteligente 2 Pulseiras GPS NFC Notificações Bluetooth Chamadas Masculino e Feminino Monitor Saúde para Treinos e Academia S11 MAX Ultra Slim Display 46mm Relógio Digital Eletromind Preto"
-      data-modal-loja="Mercado Livre"
-      data-modal-preco-novo="R$ 68,90"
-      data-modal-preco-antigo="R$ 157,80"
-      data-modal-off="-56%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo=""
-      data-modal-imagem="https://http2.mlstatic.com/D_NQ_NP_2X_670881-MLA121372453385_112026-F.webp"
-      data-modal-link="https://meli.la/2Qw7Yrt"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_670881-MLA121372453385_112026-F.webp" alt="Smartwatch Inteligente 2 Pulseiras GPS NFC Notificações Bluetooth Chamadas Masculino e Feminino Monitor Saúde para Treinos e Academia S11 MAX Ultra Slim Display 46mm Relógio Digital Eletromind Preto" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Mercado Livre</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-56%</span><span class="when">hoje</span></div>
-          <h3>Smartwatch Inteligente 2 Pulseiras GPS NFC Notificações Bluetooth Chamadas Masculino e Feminino Monitor Saúde para Treinos e Academia S11 MAX Ultra Slim Display 46mm Relógio Digital Eletromind Preto</h3>
-          <div class="price">
-            <span class="old">R$ 157,80</span>
-            <span class="new">R$ 68,90</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="loja">Mercado Livre</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="mercado livre"
-      data-titulo="relógio smartwatch bettdow fb050 gps tela amoled 1.43 preto"
-      data-modal-titulo="Relógio Smartwatch Bettdow Fb050 Gps Tela Amoled 1.43 Preto"
-      data-modal-loja="Mercado Livre"
-      data-modal-preco-novo="R$ 299,00"
-      data-modal-preco-antigo="R$ 599,00"
-      data-modal-off="-50%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo=""
-      data-modal-imagem="https://http2.mlstatic.com/D_NQ_NP_2X_931911-MLA122552964285_112026-F.webp"
-      data-modal-link="https://meli.la/1iUoMtA"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_931911-MLA122552964285_112026-F.webp" alt="Relógio Smartwatch Bettdow Fb050 Gps Tela Amoled 1.43 Preto" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Mercado Livre</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-50%</span><span class="when">hoje</span></div>
-          <h3>Relógio Smartwatch Bettdow Fb050 Gps Tela Amoled 1.43 Preto</h3>
-          <div class="price">
-            <span class="old">R$ 599,00</span>
-            <span class="new">R$ 299,00</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="loja">Mercado Livre</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="shopee"
-      data-titulo="munhequeira d/pulso tendinite ortopedica compressão ajuste"
-      data-modal-titulo="Munhequeira D/Pulso Tendinite Ortopedica Compressão Ajuste"
-      data-modal-loja="Shopee"
-      data-modal-preco-novo="R$ 21,99"
-      data-modal-preco-antigo="R$ 30,00"
-      data-modal-off="-27%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo=""
-      data-modal-imagem="https://down-br.img.susercontent.com/file/br-11134207-7r98o-lrddamm5fbqzfd@resize_w450_nl.webp"
-      data-modal-link="https://s.shopee.com.br/7pvGT5r7I0"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-lrddamm5fbqzfd@resize_w450_nl.webp" alt="Munhequeira D/Pulso Tendinite Ortopedica Compressão Ajuste" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Shopee</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-27%</span><span class="when">hoje</span></div>
-          <h3>Munhequeira D/Pulso Tendinite Ortopedica Compressão Ajuste</h3>
-          <div class="price">
-            <span class="old">R$ 30,00</span>
-            <span class="new">R$ 21,99</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="loja">Shopee</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="shopee"
-      data-titulo="varal portátil para apartamento secador de roupas prático e retrátil para janela e parede"
-      data-modal-titulo="Varal Portátil Para Apartamento Secador De Roupas Prático e Retrátil Para Janela e Parede"
-      data-modal-loja="Shopee"
-      data-modal-preco-novo="R$ 25,99"
-      data-modal-preco-antigo="R$ 42,99"
-      data-modal-off="-40%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo=""
-      data-modal-imagem="https://down-br.img.susercontent.com/file/br-11134207-820ls-mr21ahxh6hom6f@resize_w450_nl.webp"
-      data-modal-link="https://s.shopee.com.br/7pvGTIYFsS"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820ls-mr21ahxh6hom6f@resize_w450_nl.webp" alt="Varal Portátil Para Apartamento Secador De Roupas Prático e Retrátil Para Janela e Parede" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Shopee</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-40%</span><span class="when">hoje</span></div>
-          <h3>Varal Portátil Para Apartamento Secador De Roupas Prático e Retrátil Para Janela e Parede</h3>
-          <div class="price">
-            <span class="old">R$ 42,99</span>
-            <span class="new">R$ 25,99</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="loja">Shopee</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="shopee"
-      data-titulo="varal chão 3 andares roupa 4 rodas dobrável reforçado"
-      data-modal-titulo="Varal Chão 3 Andares Roupa 4 Rodas Dobrável Reforçado"
-      data-modal-loja="Shopee"
-      data-modal-preco-novo="R$ 74,90"
-      data-modal-preco-antigo="R$ 200,00"
-      data-modal-off="-63%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo=""
-      data-modal-imagem="https://down-br.img.susercontent.com/file/br-11134207-820l6-mw1f9xfwe03la2@resize_w450_nl.webp"
-      data-modal-link="https://s.shopee.com.br/1LhmjVT2g7"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820l6-mw1f9xfwe03la2@resize_w450_nl.webp" alt="Varal Chão 3 Andares Roupa 4 Rodas Dobrável Reforçado" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Shopee</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-63%</span><span class="when">hoje</span></div>
-          <h3>Varal Chão 3 Andares Roupa 4 Rodas Dobrável Reforçado</h3>
-          <div class="price">
-            <span class="old">R$ 200,00</span>
-            <span class="new">R$ 74,90</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="loja">Shopee</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="shopee"
-      data-titulo="varal de roupas retrátil recolhivel para parede seca fácil com corda de 30m manivela apartamento"
-      data-modal-titulo="Varal De Roupas Retrátil Recolhivel Para Parede Seca Fácil Com Corda De 30m Manivela Apartamento"
-      data-modal-loja="Shopee"
-      data-modal-preco-novo="R$ 54,80"
-      data-modal-preco-antigo="R$ 69,90"
-      data-modal-off="-22%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo=""
-      data-modal-imagem="https://down-br.img.susercontent.com/file/br-11134207-7r98o-m6scltei6kivb0@resize_w450_nl.webp"
-      data-modal-link="https://s.shopee.com.br/4qHeu5P8zK"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-m6scltei6kivb0@resize_w450_nl.webp" alt="Varal De Roupas Retrátil Recolhivel Para Parede Seca Fácil Com Corda De 30m Manivela Apartamento" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Shopee</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-22%</span><span class="when">hoje</span></div>
-          <h3>Varal De Roupas Retrátil Recolhivel Para Parede Seca Fácil Com Corda De 30m Manivela Apartamento</h3>
-          <div class="price">
-            <span class="old">R$ 69,90</span>
-            <span class="new">R$ 54,80</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="loja">Shopee</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="shopee"
-      data-titulo="varal sanfonado 80 cm dobrável retrátil e não enferruja"
-      data-modal-titulo="Varal Sanfonado 80 cm dobrável retrátil e Não enferruja"
-      data-modal-loja="Shopee"
-      data-modal-preco-novo="R$ 58,99"
-      data-modal-preco-antigo="R$ 80,00"
-      data-modal-off="-26%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo=""
-      data-modal-imagem="https://down-br.img.susercontent.com/file/br-11134207-820md-mw7huzivvbpcfc@resize_w450_nl.webp"
-      data-modal-link="https://s.shopee.com.br/9zzl3iXB9K"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820md-mw7huzivvbpcfc@resize_w450_nl.webp" alt="Varal Sanfonado 80 cm dobrável retrátil e Não enferruja" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Shopee</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-26%</span><span class="when">hoje</span></div>
-          <h3>Varal Sanfonado 80 cm dobrável retrátil e Não enferruja</h3>
-          <div class="price">
-            <span class="old">R$ 80,00</span>
-            <span class="new">R$ 58,99</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="loja">Shopee</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="shopee"
-      data-titulo="carrinho organizador multiuso com rodinhas manicure banheiro lavanderia 3 prateleiras"
-      data-modal-titulo="Carrinho Organizador Multiuso Com Rodinhas Manicure Banheiro Lavanderia 3 Prateleiras"
-      data-modal-loja="Shopee"
-      data-modal-preco-novo="R$ 94,91"
-      data-modal-preco-antigo="R$ 99,90"
-      data-modal-off="-5%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo=""
-      data-modal-imagem="https://down-br.img.susercontent.com/file/br-11134207-820ls-mta04kfgfkzk1e@resize_w450_nl.webp"
-      data-modal-link="https://s.shopee.com.br/30q0j8uoo0"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820ls-mta04kfgfkzk1e@resize_w450_nl.webp" alt="Carrinho Organizador Multiuso Com Rodinhas Manicure Banheiro Lavanderia 3 Prateleiras" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Shopee</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-5%</span><span class="when">hoje</span></div>
-          <h3>Carrinho Organizador Multiuso Com Rodinhas Manicure Banheiro Lavanderia 3 Prateleiras</h3>
-          <div class="price">
-            <span class="old">R$ 99,90</span>
-            <span class="new">R$ 94,91</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="loja">Shopee</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="shopee"
-      data-titulo="estante carrinho com 3 prateleiras com rodinhas organizador multiuso para cozinha banheiro quarto"
-      data-modal-titulo="Estante Carrinho Com 3 Prateleiras Com Rodinhas Organizador Multiuso Para Cozinha Banheiro Quarto"
-      data-modal-loja="Shopee"
-      data-modal-preco-novo="R$ 59,99"
-      data-modal-preco-antigo="R$ 200,00"
-      data-modal-off="-70%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo=""
-      data-modal-imagem="https://down-br.img.susercontent.com/file/sg-11134201-7rcdx-lsfu2264725uc9@resize_w450_nl.webp"
-      data-modal-link="https://s.shopee.com.br/8fUNTj4PA8"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-7rcdx-lsfu2264725uc9@resize_w450_nl.webp" alt="Estante Carrinho Com 3 Prateleiras Com Rodinhas Organizador Multiuso Para Cozinha Banheiro Quarto" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Shopee</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-70%</span><span class="when">hoje</span></div>
-          <h3>Estante Carrinho Com 3 Prateleiras Com Rodinhas Organizador Multiuso Para Cozinha Banheiro Quarto</h3>
-          <div class="price">
-            <span class="old">R$ 200,00</span>
-            <span class="new">R$ 59,99</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="loja">Shopee</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="shopee"
-      data-titulo="estante multiuso sapateira modelo industrial 2 prateleiras organizador para seu lar madeira maciça"
-      data-modal-titulo="Estante Multiuso Sapateira Modelo Industrial 2 prateleiras Organizador para seu Lar Madeira Maciça"
-      data-modal-loja="Shopee"
-      data-modal-preco-novo="R$ 134,47"
-      data-modal-preco-antigo="R$ 145,92"
-      data-modal-off="-8%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo=""
-      data-modal-imagem="https://down-br.img.susercontent.com/file/br-11134207-7r98o-m5oqoxfr8y8g1b@resize_w450_nl.webp"
-      data-modal-link="https://s.shopee.com.br/70M9UselRc"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-m5oqoxfr8y8g1b@resize_w450_nl.webp" alt="Estante Multiuso Sapateira Modelo Industrial 2 prateleiras Organizador para seu Lar Madeira Maciça" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Shopee</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-8%</span><span class="when">hoje</span></div>
-          <h3>Estante Multiuso Sapateira Modelo Industrial 2 prateleiras Organizador para seu Lar Madeira Maciça</h3>
-          <div class="price">
-            <span class="old">R$ 145,92</span>
-            <span class="new">R$ 134,47</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="loja">Shopee</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="shopee"
-      data-titulo="rack estante multifuncional para sala de estar com prateleira, porta organizadora e pés de madeira"
-      data-modal-titulo="Rack Estante Multifuncional Para Sala de Estar com Prateleira, Porta Organizadora e Pés de Madeira"
-      data-modal-loja="Shopee"
-      data-modal-preco-novo="R$ 150,00"
-      data-modal-preco-antigo="R$ 159,89"
-      data-modal-off="-6%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo=""
-      data-modal-imagem="https://down-br.img.susercontent.com/file/br-11134207-7r98o-lwqdazgxtyv3fe@resize_w450_nl.webp"
-      data-modal-link="https://s.shopee.com.br/9fMufxQAZw"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-lwqdazgxtyv3fe@resize_w450_nl.webp" alt="Rack Estante Multifuncional Para Sala de Estar com Prateleira, Porta Organizadora e Pés de Madeira" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Shopee</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-6%</span><span class="when">hoje</span></div>
-          <h3>Rack Estante Multifuncional Para Sala de Estar com Prateleira, Porta Organizadora e Pés de Madeira</h3>
-          <div class="price">
-            <span class="old">R$ 159,89</span>
-            <span class="new">R$ 150,00</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="loja">Shopee</span></div>
-    </article>
-    
-
-    <article class="card"
-      data-loja="shopee"
-      data-titulo="kit com 5 potes vidro com tampa bambu super vedação hermético conjunto porta mantimento"
-      data-modal-titulo="Kit Com 5 Potes Vidro Com Tampa Bambu Super Vedação hermético Conjunto porta mantimento"
-      data-modal-loja="Shopee"
-      data-modal-preco-novo="R$ 67,63"
-      data-modal-preco-antigo="R$ 103,63"
-      data-modal-off="-35%"
-      data-modal-datahora="05/12/2026 às 11:24"
-      data-modal-cupom=""
-      data-modal-selo=""
-      data-modal-imagem="https://down-br.img.susercontent.com/file/sg-11134201-7rfg7-m494ni0poglb55@resize_w450_nl.webp"
-      data-modal-link="https://s.shopee.com.br/6L6Si80Jlx"
-      data-modal-encerrada="0">
-      <div class="card-abrir js-abrir-modal" role="button" tabindex="0">
-        <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-7rfg7-m494ni0poglb55@resize_w450_nl.webp" alt="Kit Com 5 Potes Vidro Com Tampa Bambu Super Vedação hermético Conjunto porta mantimento" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\'sem-foto\'><span>Shopee</span></div>'"></div>
-        <div class="corpo">
-          <div class="linha1"><span class="off">-35%</span><span class="when">hoje</span></div>
-          <h3>Kit Com 5 Potes Vidro Com Tampa Bambu Super Vedação hermético Conjunto porta mantimento</h3>
-          <div class="price">
-            <span class="old">R$ 103,63</span>
-            <span class="new">R$ 67,63</span>
-          </div>
-          
-        </div>
-      </div>
-      <div class="tags"><span class="loja">Shopee</span></div>
-    </article>
-    
+  <section class="cta-grupo" aria-label="Comunidade de ofertas">
+    <h2>As melhores acabam em minutos.</h2>
+    <p>Quem está no grupo recebe antes — com link e cupom prontos.</p>
+    <a class="btn-cta" href="https://whatsapp.com/channel/0029VbDk2y12f3EGAlIf1c1z" target="_blank" rel="noopener noreferrer">🏷️ Canal do WhatsApp</a>
   </section>
 </main>
 
-<div class="modal-backdrop" id="modalOferta" aria-hidden="true">
-  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitulo">
-    <button type="button" class="modal-fechar" id="mFechar" aria-label="Fechar">✕</button>
-    <div class="modal-foto" id="mFotoBox"></div>
-    <div class="modal-info">
-      <div class="linha1">
-        <span class="off" id="mOff">OFERTA</span>
-        <span class="when" id="mDataHora"></span>
-      </div>
-      <h2 id="mTitulo"></h2>
-      <div class="price">
-        <span class="old" id="mOld" style="display:none;"></span>
-        <span class="new" id="mNew"></span>
-      </div>
-      <p class="modal-aviso" id="mAviso"></p>
-      <div id="mCupomBox"></div>
-      <a class="btn-pegar" id="mLink" href="#" target="_blank" rel="nofollow noopener noreferrer">Pegar promoção →</a>
-      <p class="modal-aviso">(Link de afiliado) Comprando por aqui você apoia a vitrine sem pagar nada a mais. Preço e estoque podem mudar a qualquer momento na loja.</p>
-    </div>
-  </div>
-</div>
-
 <footer class="rodape">
-  <p>Como participante de programas de afiliados (Amazon, Mercado Livre e Shopee), posso ser remunerado pelas compras qualificadas efetuadas pelos links desta vitrine — você não paga nada a mais por isso.</p>
-  <p>Os preços, cupons e disponibilidade dos produtos estão corretos na data/horário indicados em cada oferta e podem sofrer alterações ou encerrar a qualquer momento na loja.</p>
-  <p>© 2026 Achadinhos Oceano · Todos os direitos reservados.</p>
+  <div class="rodape-inner">
+    <p>Como participante do Programa de Associados da Amazon, sou remunerado pelas compras qualificadas efetuadas. Os links de Mercado Livre, Magalu e Shopee também são de afiliado — você não paga nada a mais por isso, e é o que mantém tudo grátis.</p>
+    <p>Os preços e a disponibilidade dos produtos estão corretos na data/horário indicados em cada oferta e poderão sofrer alterações. O preço e a disponibilidade exibidos na loja no momento da compra são os que valem.</p>
+    <p class="rodape-copy">© 2026 Achadinhos Oceano · <a href="https://whatsapp.com/channel/0029VbDk2y12f3EGAlIf1c1z" target="_blank" rel="noopener noreferrer">Grupo do WhatsApp</a> · <a href="https://www.instagram.com/vitrine_storeshop?knvt=MTRxb3RjcWhyM29sbQ==" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="#">Privacidade</a></p>
+  </div>
 </footer>
 
 <script>
-  const chips = document.querySelectorAll('.loja-chip');
   const campoBusca = document.getElementById('campoBusca');
+  const formBusca = document.getElementById('formBusca');
   const cards = document.querySelectorAll('.card');
-  let lojaAtiva = 'todas';
+  const msgVazio = document.getElementById('msgVazio');
+  const botoesLoja = document.querySelectorAll('.loja-chip');
+  let lojaAtual = 'todas';
 
-  function filtrarVitrine() {
-    const termo = (campoBusca.value || '').trim().toLowerCase();
+  function filtrar() {
+    const termo = campoBusca.value.toLowerCase().trim();
+    let visiveis = 0;
     cards.forEach(card => {
-      const lojaCard = card.dataset.loja || '';
-      const tituloCard = card.dataset.titulo || '';
-      const bateLoja = lojaAtiva === 'todas' || lojaCard === lojaAtiva;
-      const bateBusca = !termo || tituloCard.includes(termo);
-      card.style.display = (bateLoja && bateBusca) ? 'flex' : 'none';
+      const titulo = card.querySelector('h3').textContent.toLowerCase();
+      const lojaCard = card.querySelector('.loja')?.textContent.trim().toLowerCase() || '';
+      const okTexto = titulo.includes(termo);
+      const okLoja = lojaAtual === 'todas' || lojaCard === lojaAtual.toLowerCase();
+      const mostrar = okTexto && okLoja;
+      card.style.display = mostrar ? 'flex' : 'none';
+      if (mostrar) visiveis++;
     });
+    msgVazio.style.display = visiveis === 0 ? 'block' : 'none';
   }
 
-  chips.forEach(chip => {
-    chip.addEventListener('click', () => {
-      chips.forEach(c => c.classList.remove('ativa'));
-      chip.classList.add('ativa');
-      lojaAtiva = chip.dataset.filtro;
-      filtrarVitrine();
+  formBusca.addEventListener('submit', e => { e.preventDefault(); filtrar(); });
+  campoBusca.addEventListener('input', filtrar);
+  botoesLoja.forEach(btn => {
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      botoesLoja.forEach(b => b.classList.remove('ativa'));
+      btn.classList.add('ativa');
+      lojaAtual = btn.dataset.loja;
+      filtrar();
     });
   });
-
-  campoBusca.addEventListener('input', filtrarVitrine);
-
-  function copiarCupomTexto(cupom, el) {
-    navigator.clipboard.writeText(cupom).then(() => {
-      const orig = el.textContent;
-      el.textContent = '✅ Cupom copiado!';
-      setTimeout(() => { el.textContent = orig; }, 1800);
-    });
-  }
-
-  document.querySelectorAll('.js-copiar').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      copiarCupomTexto(btn.dataset.cupom, btn);
-    });
-  });
-
-  const modal = document.getElementById('modalOferta');
-  const mFechar = document.getElementById('mFechar');
-
-  function abrirModal(card) {
-    const d = card.dataset;
-    const encerrada = d.modalEncerrada === '1';
-
-    document.getElementById('mTitulo').textContent = d.modalTitulo || '';
-    document.getElementById('mNew').textContent = d.modalPrecoNovo || '';
-    document.getElementById('mDataHora').textContent = d.modalDatahora || '';
-
-    const offEl = document.getElementById('mOff');
-    offEl.textContent = d.modalOff || 'OFERTA';
-    offEl.className = 'off' + (encerrada ? ' encerrada' : (d.modalOff === 'OFERTA' ? ' neutro' : ''));
-
-    const oldEl = document.getElementById('mOld');
-    if (d.modalPrecoAntigo) {
-      oldEl.textContent = d.modalPrecoAntigo;
-      oldEl.style.display = 'inline';
-    } else {
-      oldEl.style.display = 'none';
-    }
-
-    const avisoEl = document.getElementById('mAviso');
-    if (encerrada) {
-      avisoEl.textContent = `Atenção: esta oferta relâmpago/promoção registrada em ${d.modalDatahora} encerrou. Clique abaixo para conferir se o valor atual na loja ainda compensa.`;
-      avisoEl.className = 'modal-aviso alerta';
-    } else {
-      avisoEl.textContent = `Preço conferido na ${d.modalLoja} em ${d.modalDatahora}. Os preços e a disponibilidade podem mudar a qualquer momento.`;
-      avisoEl.className = 'modal-aviso';
-    }
-
-    const cupomBox = document.getElementById('mCupomBox');
-    if (d.modalCupom) {
-      cupomBox.innerHTML = `<button type="button" class="coupon" id="mBtnCupom">🏷️ Copiar cupom ${d.modalCupom}</button>`;
-      document.getElementById('mBtnCupom').addEventListener('click', function() {
-        copiarCupomTexto(d.modalCupom, this);
-      });
-    } else {
-      cupomBox.innerHTML = '';
-    }
-
-    const fotoBox = document.getElementById('mFotoBox');
-    if (d.modalImagem) {
-      fotoBox.innerHTML = `<img src="${d.modalImagem}" alt="${d.modalTitulo}">`;
-    } else {
-      fotoBox.innerHTML = `<div class="sem-foto" style="width:100%;height:220px;"><span>${d.modalLoja}</span></div>`;
-    }
-
-    const linkEl = document.getElementById('mLink');
-    linkEl.href = d.modalLink || '#';
-    linkEl.textContent = encerrada
-      ? `Conferir na ${d.modalLoja} →`
-      : `Pegar promoção na ${d.modalLoja} →`;
-
-    modal.classList.add('aberto');
-    modal.setAttribute('aria-hidden', 'false');
-  }
-
-  function fecharModal() {
-    modal.classList.remove('aberto');
-    modal.setAttribute('aria-hidden', 'true');
-  }
-
-  document.querySelectorAll('.js-abrir-modal').forEach(el => {
-    el.addEventListener('click', () => abrirModal(el.closest('.card')));
-    el.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        abrirModal(el.closest('.card'));
-      }
-    });
-  });
-
-  mFechar.addEventListener('click', fecharModal);
-  modal.addEventListener('click', (e) => { if (e.target === modal) fecharModal(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharModal(); });
 </script>
 </body>
 </html>
