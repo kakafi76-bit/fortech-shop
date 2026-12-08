@@ -11,6 +11,7 @@
 <meta property="og:title" content="Produtos em destaque · Achadinhos Oceano">
 <meta property="og:description" content="Ofertas, cupons e achadinhos selecionados todos os dias. Entre no grupo para pegar antes de acabar.">
 <meta property="og:image" content="https://achadinhosoceano.shop/Vitrine.png">
+<meta property="og:image:secure_url" content="https://achadinhosoceano.shop/Vitrine.png">
 <meta property="og:image:alt" content="Vitrine de ofertas Achadinhos Oceano">
 <meta property="og:url" content="https://achadinhosoceano.shop/">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,8 +41,28 @@ a{color:inherit}
   background:rgba(11,26,31,.92);backdrop-filter:blur(8px);
   position:sticky;top:0;z-index:10;
 }
-.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
-.marca .dino{font-size:26px}
+.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
+.avatar-container{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  overflow:hidden;
+  border:2px solid rgba(53,199,90,0.5);
+  background:var(--surface-2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+}
+.avatar-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.marca-text{
+  display:flex;
+  flex-direction:column;
+}
 .marca b{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.05rem;display:block;line-height:1.1}
 .marca small{color:var(--muted);font-size:.72rem}
 .btn-grupo{
@@ -141,7 +162,15 @@ a{color:inherit}
 </head>
 <body>
 <header class="topo">
-  <a class="marca" href="#"><span class="dino">🏷️</span><span><b>Achadinhos Oceano</b><small>Vitrine de ofertas</small></span></a>
+  <a class="marca" href="#">
+    <div class="avatar-container">
+      <img class="avatar-img" src="Vitrine.png" alt="Avatar Achadinhos Oceano" onerror="this.src='https://via.placeholder.com/150'">
+    </div>
+    <div class="marca-text">
+      <b>Achadinhos Oceano</b>
+      <small>Vitrine de ofertas</small>
+    </div>
+  </a>
   <a class="btn-grupo" href="https://whatsapp.com/channel/0029VbDk2y12f3EGAlIf1c1z" rel="noopener noreferrer">acesse o canal de ofertas no canal whatsApp</a>
 </header>
 
