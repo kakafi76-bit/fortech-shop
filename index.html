@@ -1,1023 +1,1462 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Produtos em destaque · Achadinhos Oceano</title>
-<meta name="description" content="Ofertas, cupons e achadinhos selecionados todos os dias. Entre no grupo para pegar antes de acabar.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="pt_BR">
-<meta property="og:site_name" content="Achadinhos Oceano">
-<meta property="og:title" content="Produtos em destaque · Achadinhos Oceano">
-<meta property="og:description" content="Ofertas, cupons e achadinhos selecionados todos os dias. Entre no grupo para pegar antes de acabar.">
-<meta property="og:image" content="https://achadinhosoceano.shop/image.jpg">
-<meta property="og:image:secure_url" content="https://achadinhosoceano.shop/image.jpg">
-<meta property="og:image:alt" content="Vitrine de ofertas Achadinhos Oceano">
-<meta property="og:url" content="https://achadinhosoceano.shop/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Produtos em destaque · Achadinhos Oceano">
-<meta name="twitter:description" content="Ofertas, cupons e achadinhos selecionados todos os dias. Entre no grupo para pegar antes de acabar.">
-<meta name="twitter:image" content="https://achadinhosoceano.shop/image.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#0B1A1F; --surface:#132830; --surface-2:#19343E;
-  --leaf:#35C75A; --leaf-dark:#07230F; --amber:#FFB84D;
-  --cream:#F2F7EF; --muted:#97B5BE; --strike:#FF8A7A;
-  --border:rgba(255,255,255,.07); --radius:14px;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-body{
-  font-family:'Instrument Sans',system-ui,sans-serif;
-  background:var(--bg);color:var(--cream);min-height:100dvh;
-  overflow-x:hidden;
-}
-a{color:inherit}
-.topo{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:14px 18px;border-bottom:1px solid var(--border);
-  background:rgba(11,26,31,.92);backdrop-filter:blur(8px);
-  position:sticky;top:0;z-index:10;
-}
-.marca{display:flex;align-items:center;gap:12px;text-decoration:none}
-.avatar-container{
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  overflow:hidden;
-  border:2px solid rgba(53,199,90,0.5);
-  background:var(--surface-2);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-shrink:0;
-}
-.avatar-img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
-.marca-text{
-  display:flex;
-  flex-direction:column;
-}
-.marca b{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.05rem;display:block;line-height:1.1}
-.marca small{color:var(--muted);font-size:.72rem}
-.btn-grupo{
-  background:var(--leaf);color:var(--leaf-dark);text-decoration:none;
-  font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.88rem;
-  padding:10px 14px;border-radius:12px;white-space:nowrap;
-}
-.lojas{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 18px 0}
-.lojas-lbl{color:var(--muted);font-size:.8rem;font-weight:600}
-.loja-chip{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 13px;font-size:.82rem;font-weight:700;text-decoration:none;color:var(--cream);cursor:pointer}
-.loja-chip.ativa{background:var(--amber);color:var(--leaf-dark);border-color:var(--amber)}
-.wrap{max-width:1080px;margin:0 auto;padding:22px 18px 60px}
-.hero h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(1.4rem,4.5vw,2rem);margin-bottom:16px}
-.busca{display:flex;gap:8px;margin-bottom:18px}
-.busca input{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:var(--cream);font-size:.95rem;font-family:inherit}
-.busca button{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;color:var(--cream);font-weight:600;padding:0 18px;cursor:pointer;font-family:inherit}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .12s ease,border-color .12s ease}
-.card:hover{transform:translateY(-2px);border-color:rgba(53,199,90,.4)}
-.foto{background:#fff;aspect-ratio:4/3;overflow:hidden;position:relative}
-.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px}
-.corpo{padding:12px 13px;display:flex;flex-direction:column;gap:8px}
-.linha1{display:flex;align-items:center;justify-content:space-between}
-.off{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.9rem;background:var(--amber);color:#3A2400;border-radius:8px;padding:2px 8px}
-.when{color:var(--muted);font-size:.74rem}
-.card h3{font-size:.92rem;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.old{color:var(--strike);text-decoration:line-through;font-size:.83rem}
-.new{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.2rem;color:var(--amber)}
-.tags{display:flex;gap:6px;flex-wrap:wrap}
-.selo{background:var(--leaf);color:var(--leaf-dark);border-radius:8px;padding:2px 8px;font-size:.72rem;font-weight:700}
-.coupon{border:1px dashed rgba(255,184,77,.55);color:var(--amber);border-radius:8px;padding:2px 8px;font-size:.72rem;font-weight:600}
-.loja{background:var(--surface-2);border-radius:8px;padding:2px 8px;font-size:.72rem;color:var(--muted)}
-.vazio{color:var(--muted);padding:30px 0;display:none}
-.cta-grupo{
-  margin-top:42px;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:18px;
-  padding:28px 20px;
-  text-align:center;
-}
-.cta-grupo h2{
-  font-family:'Bricolage Grotesque',sans-serif;
-  font-weight:800;
-  font-size:clamp(1.2rem,3.2vw,1.55rem);
-  margin-bottom:8px;
-}
-.cta-grupo p{
-  color:var(--muted);
-  font-size:.92rem;
-  margin-bottom:18px;
-}
-.cta-grupo .btn-cta{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  background:var(--leaf);
-  color:var(--leaf-dark);
-  text-decoration:none;
-  font-family:'Bricolage Grotesque',sans-serif;
-  font-weight:800;
-  font-size:.96rem;
-  padding:13px 22px;
-  border-radius:12px;
-  box-shadow:0 8px 24px rgba(53,199,90,.25);
-  transition:transform .12s ease,filter .12s ease;
-}
-.cta-grupo .btn-cta:hover{
-  transform:translateY(-1px);
-  filter:brightness(1.05);
-}
-.rodape{
-  border-top:1px solid var(--border);
-  padding:24px 18px 34px;
-  text-align:center;
-  color:var(--muted);
-  font-size:.78rem;
-  line-height:1.65;
-}
-.rodape-inner{
-  max-width:1080px;
-  margin:0 auto;
-}
-.rodape-copy{
-  margin-top:6px;
-}
-.rodape-copy a{
-  color:var(--muted);
-  text-decoration:underline;
-  text-underline-offset:2px;
-}
-.rodape-copy a:hover{
-  color:var(--cream);
-}
-</style>
-</head>
-<body>
-<header class="topo">
-  <a class="marca" href="#">
-    <div class="avatar-container">
-      <img class="avatar-img" src="image.jpg" alt="Avatar Achadinhos Oceano" onerror="this.src='https://via.placeholder.com/150'">
-    </div>
-    <div class="marca-text">
-      <b>Achadinhos Oceano</b>
-      <small>Vitrine de ofertas</small>
-    </div>
-  </a>
-  <a class="btn-grupo" href="https://whatsapp.com/channel/0029VbDk2y12f3EGAlIf1c1z" rel="noopener noreferrer">acesse o canal de ofertas no canal whatsApp</a>
-</header>
+[
+  {
+    "titulo": "Suporte de Cabeça para Celular POV Filmagem Mãos Livres Faixa Ajustável Vídeo Vlog Câmera de Ação",
+    "preco_antigo": 98.57,
+    "preco_novo": 49.0,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820me-mucc5x3v4m4i47",
+    "link": "https://s.shopee.com.br/1Ca617ZiR"
+  },
+  {
+    "titulo": "Apple iPhone 13 Rosa 128gb Vitrine Grade A",
+    "preco_antigo": 3870.0,
+    "preco_novo": 2470.0,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-lw8nrxkr4syacd",
+    "link": "https://s.shopee.com.br/BW0IK6wNS"
+  },
+  
+  
+ 
+  {
+    "titulo": "Carregador Sem Fio Indução Rápida Com Led Preto Ezsias Armarinhos",
+    "preco_antigo": 45.99,
+    "preco_novo": 34.99,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820l7-mt6wv5gu5dz89d",
+    "link": "https://s.shopee.com.br/9KkFDAY2m7"
+  },
+  
+  {
+    "titulo": "Escorredor Multiuso de Cozinha Deend UpDry",
+    "preco_antigo": 163.99,
+    "preco_novo": 113.81,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820ln-mpciccc7v5dt0d",
+    "link": "https://s.shopee.com.br/9fN5bmWm69"
+  },
+  
+  
+  
+  {
+    "titulo": "Escovas De Ventilador Flexível Microfibra Removedor De Poeira Doméstica Limpeza Dobrável Ar Condicionado Obturador",
+    "preco_antigo": 33.99,
+    "preco_novo": 11.49,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lr-mrvysmcyvpc5f4",
+    "link": "https://s.shopee.com.br/AUwCbJTbPE"
+  },
+  {
+    "titulo": "High Quality Hanging Drain Basket for Kitchen Sink Kitchen Storage Container Press Type Waste Filter Box",
+    "preco_antigo": 49.99,
+    "preco_novo": 25.98,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lg-mthqqq4jad4y98",
+    "link": "https://s.shopee.com.br/80Ercid7Tj"
+  },
+  
+  
+  {
+    "titulo": "Churrasqueira Eletrica Para Bancada com pe Grill Sem fumaça Para Apartamento Eletrozon ELT-5720",
+    "preco_antigo": 309.9,
+    "preco_novo": 89.9,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820l9-mtgubmwhj8qq2d",
+    "link": "https://s.shopee.com.br/8fUYPwaa7n"
+  },
+  
+  {
+    "titulo": "Kit Tapete Piso Estrado Antiderrapante 30x30cm Box Banheiro Piscina Modular Drenante Chuveiro Área Molhada Borracha",
+    "preco_antigo": 45.0,
+    "preco_novo": 44.89,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820mb-mnenv6jpnvgk99",
+    "link": "https://s.shopee.com.br/907OoYZJRp"
+  },
+  {
+    "titulo": "Desentupidor Alta Pressão Tipo Bomba De Sucção Borracha Para Pia Vaso Sanitários Ralo Cano Esgoto",
+    "preco_antigo": 49.98,
+    "preco_novo": 28.58,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-8259g-mq4ikbfwlvr5b7",
+    "link": "https://s.shopee.com.br/9AQp0rYg6q"
+  },
+  
+ 
+ 
+ 
+  {
+    "titulo": "Comedouro e Bebedouro Automático para Gatos e Cães Premium 1L Jelplast",
+    "preco_antigo": 64.9,
+    "preco_novo": 61.9,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820ma-mo396acb8ttwdd",
+    "link": "https://s.shopee.com.br/7KzApUfepP"
+  },
+  {
+    "titulo": "Varal Retratil Parede Recolhível Retrátil Roupa 30mt + Ganchos",
+    "preco_antigo": 69.9,
+    "preco_novo": 49.89,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820ma-muhyfb9o80ea19",
+    "link": "https://s.shopee.com.br/7VIb1nf1UQ"
+  },
+  
+ 
+  {
+    "titulo": "2025 Inverno Quente Novo anti-Susto Óculos Masculinos E Femininos Azul Claro À Prova De Queda",
+    "preco_antigo": 35.0,
+    "preco_novo": 23.99,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-mc0dvbpwd9w9c1",
+    "link": "https://s.shopee.com.br/5fqwqQm0Cz"
+  },
+ 
+ 
+  {
+    "titulo": "Carregador Sem Fio 5000/10000mAh iPhone",
+    "preco_antigo": 57.6,
+    "preco_novo": 31.86,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-mavkx3k4v9n308",
+    "link": "https://s.shopee.com.br/6AnDRLk6C2"
+  },
+  {
+    "titulo": "Cortina PREMIUM 3,00x2,50 - Decoração Para Quarto, Sala & Escritório Janela Inteira Ótimo Caimento",
+    "preco_antigo": 49.99,
+    "preco_novo": 38.63,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820l8-mp5iog93d5hibf",
+    "link": "https://s.shopee.com.br/6L6ddejSr3"
+  },
+  {
+    "titulo": "1/2/3/4 Repelente Eletrônico Ultrassônico Mosca Pernilongos Baratas Morcegos repele e Espanta Ratos 1",
+    "preco_antigo": 27.99,
+    "preco_novo": 11.98,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-82635-mkc8fowfdtzc3e",
+    "link": "https://s.shopee.com.br/6VQ3pxipW4"
+  },
+  {
+    "titulo": "Jogo 6 Copos de Vidro Canelado 450ml Elegante Resistente para Água Suco e Drinks",
+    "preco_antigo": 74.99,
+    "preco_novo": 36.95,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820li-motrp9z4wohsf6",
+    "link": "https://s.shopee.com.br/4B293friFb"
+  },
+  
+  
+ 
+  {
+    "titulo": "Fita Adesiva Super Forte Powerful Gridding Dupla Face 5mX3cm",
+    "preco_antigo": 24.99,
+    "preco_novo": 14.0,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-mcs57q7sc0shc4",
+    "link": "https://s.shopee.com.br/4qHpqtpAtf"
+  },
+  
+  
+  {
+    "titulo": "Monitor De Pressão Arterial De Pulso Recarregável Alta XYY-2551",
+    "preco_antigo": 200.0,
+    "preco_novo": 39.89,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-m94shi4qyr0902",
+    "link": "https://s.shopee.com.br/2qWlTDwmxD"
+  },
+  {
+    "titulo": "TAPETE FELPUDO 40MM 200X150 / 100x150 / 200x060 / 100x060 PROMOÇÃO VARIAS CORES",
+    "preco_antigo": 49.78,
+    "preco_novo": 29.9,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lb-muks4jyli0huba",
+    "link": "https://s.shopee.com.br/2gDLGuxQIA"
+  },
+  {
+    "titulo": "Lâmpada de Emergência LED Bivolt – Dura 6h sem Energia, Portátil, Recarregável",
+    "preco_antigo": 200.0,
+    "preco_novo": 39.99,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820le-mvzs65f2bpj4ef",
+    "link": "https://s.shopee.com.br/3B9brpvWHF"
+  },
+  {
+    "titulo": "Porta Frios Duplo Preto para Presunto e Queijo Com Fundo Removível Para Conservar e Organizar a Geladeira Hermetico",
+    "preco_antigo": 17.89,
+    "preco_novo": 17.53,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820l9-ml6ctmoc7ojo37",
+    "link": "https://s.shopee.com.br/30qBfWw9cC"
+  },
+  
+  {
+    "titulo": "Capa De Cadeira Lisas Kit Com 2 4 E 6 Capas Com Elástico",
+    "preco_antigo": 44.9,
+    "preco_novo": 19.9,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-81ztk-mkvdv64qw9vld3",
+    "link": "https://s.shopee.com.br/3LT248uswE"
+  },
+  {
+    "titulo": "PALMILHA GEL P.U ORTOPÉDICA ANATOMICA PARA VARIAS HORAS DE TRABALHO ENVIO IMEDIATO",
+    "preco_antigo": 15.97,
+    "preco_novo": 7.98,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-lok76jfw3nvtd2",
+    "link": "https://s.shopee.com.br/3qPIf3syvJ"
+  },
+  {
+    "titulo": "Varal De Chão Roupa Calcinha Grade 3 Andares Dobrável Portátil",
+    "preco_antigo": 168.99,
+    "preco_novo": 76.34,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-7r98o-m7augbm6ixf693",
+    "link": "https://s.shopee.com.br/3g5sSktcGG"
+  },
+ 
+ 
+ 
+  {
+    "titulo": "1/5/8 Peças Fios De Fada 2 Metros Led Para DecoraçãO",
+    "preco_antigo": 15.98,
+    "preco_novo": 7.99,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8257w-msmaja7lcjrdf4",
+    "link": "https://s.shopee.com.br/2BH4fzzKIt"
+  },
+  {
+    "titulo": "Pisca Pisca de Natal Cordão 100 Leds 10 m 8 Funçõe Fio Transparente/Verde 110V",
+    "preco_antigo": 28.99,
+    "preco_novo": 13.89,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lc-mubdxr4qsbnm3e",
+    "link": "https://s.shopee.com.br/20xeTgzxdq"
+  },
+  {
+    "titulo": "Cabo Carregador Carregamento Rápido Redondo 4 em 1 USB Tipo C Para Tipo C iP Silicone 2.0M Com Adaptador GaN",
+    "preco_antigo": 79.8,
+    "preco_novo": 39.79,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820ly-mw88mrv9vc3n4d",
+    "link": "https://s.shopee.com.br/2Vtv4by3cv"
+  },
+  {
+    "titulo": "Fio De Fada 2 Metros Luz Da Corda Tirar Festa 20 Leds Pilha Luzes Led Para Bolha Cabine",
+    "preco_antigo": 22.93,
+    "preco_novo": 7.99,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-82014-mv8n4zyfnbb927",
+    "link": "https://s.shopee.com.br/2LaUsIygxs"
+  },
+  
+  {
+    "titulo": "Tábua de corte profissional, multifuncional, antimofo e antibacteriano, ferramenta de cozinha",
+    "preco_antigo": 29.0,
+    "preco_novo": 17.29,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820la-mqm9j39k58ub8d",
+    "link": "https://s.shopee.com.br/1Ca617ZhO"
+  },
+  
+  {
+    "titulo": "Cascata 100/200/300Led's Decoração Natal Festas até 3m/6m/9m Fixo ou 8 Funções 110V",
+    "preco_antigo": 39.99,
+    "preco_novo": 25.9,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820mh-mte95ianuku8a2",
+    "link": "https://s.shopee.com.br/LpQUd6J1Q"
+  },
+  {
+    "titulo": "Jogo De Panelas 10 Peças Antiaderente Conjunto Frigideira Fervedor tampa de vidro Cor Coffee Cappuccino Kit Talheres",
+    "preco_antigo": 310.0,
+    "preco_novo": 209.9,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820m6-ms42s3kelced28",
+    "link": "https://s.shopee.com.br/qlh5Y4P0V"
+  },
+ 
+  
+  {
+    "titulo": "Kit Com 10 potes 800ml Tampa Com Trava Marmita Fitness Lavavel Freezer Microondas Durável BPAFree",
+    "preco_antigo": 60.0,
+    "preco_novo": 29.9,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lz-mv7cmqnyqcjn23",
+    "link": "https://s.shopee.com.br/9KkFDAY2l4"
+  },
+  {
+    "titulo": "Lixeira Automática 12 Litros Com Sensor Infravermelho Tampa Para Cozinha Banheiro Escritório Quarto",
+    "preco_antigo": 119.0,
+    "preco_novo": 56.98,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rdwa-mccb5id6es7v2d",
+    "link": "https://s.shopee.com.br/9pgVo5W8k9"
+  },
+ 
+  {
+    "titulo": "Jogo De Taças De Vidro Diamond Cristal 330 ml 6 Peças",
+    "preco_antigo": 59.99,
+    "preco_novo": 29.99,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/br-11134207-820lg-mr201woae6thda",
+    "link": "https://s.shopee.com.br/AAJMChUs4B"
+  },
+  {
+    "titulo": "Carregador iPhone Turbo Tipo-C 20W + Cabo Lightining para IPhone Carga rápida",
+    "preco_antigo": 50.0,
+    "preco_novo": 17.99,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-7rbkw-lpcg9rytbas79a",
+    "link": "https://s.shopee.com.br/9zzw0OVVP8"
+  },
+  {
+    "titulo": "Tapete de Banheiro Absorvente Antiderrapante Secagem Rápida",
+    "preco_antigo": 50.0,
+    "preco_novo": 19.99,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://cf.shopee.com.br/file/sg-11134201-8260b-mm4q3xn8yayw0f",
+    "link": "https://s.shopee.com.br/AUwCbJTbOD"
+  },
+  
+  {
+    "titulo": "Fita Selante De Pvc À Prova D 'Água Para Cozinha / Banheiro / Banheira",
+    "preco_antigo": 40.0,
+    "preco_novo": 15.99,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-7reom-m8urr8l8bo2x62",
+    "link": "https://s.shopee.com.br/80Ercid7Sg"
+  },
+  {
+    "titulo": "Carregador Portátil 5000Mah/10000Mah Indução Sem fio Bateria Carga",
+    "preco_antigo": 169.0,
+    "preco_novo": 31.97,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820ln-mlske0kwri132f",
+    "link": "https://s.shopee.com.br/8VB8DdbDRl"
+  },
+  
+  {
+    "titulo": "Pistola De Cola Quente Pequena Bivolt + 10 Bastões De Cola Quente Fino",
+    "preco_antigo": 45.03,
+    "preco_novo": 19.99,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820ln-mrbvaxurr1mv50",
+    "link": "https://s.shopee.com.br/8pnycFZwln"
+  },
+ 
+  {
+    "titulo": "Escova Removedor de Pelos Cachorro Gatos Multifuncional Roupas Remoção De Pó DT9461",
+    "preco_antigo": 40.99,
+    "preco_novo": 13.99,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-8262l-mlpeajfmw5xk68",
+    "link": "https://s.shopee.com.br/9AQp0rYg5p"
+  },
+ 
+  {
+    "titulo": "Protetor Impermeável para Colchão SUPER SILENCIOSO 100% Impermeável Tecido Jacquard Premium Tamanhos",
+    "preco_antigo": 128.97,
+    "preco_novo": 58.97,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-luid8vxkfyqca0",
+    "link": "https://s.shopee.com.br/6q2uEZhYpL"
+  },
+ 
+  {
+    "titulo": "Kit 2PCS Faca de Frutas Faca Cutelo Churrasco Carne de Cozinha Faca para Cortar Churrasco Com Bainha",
+    "preco_antigo": 29.96,
+    "preco_novo": 12.96,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820ma-mndemjg286bl5b",
+    "link": "https://s.shopee.com.br/7VIb1nf1TP"
+  },
+  
+  
 
-<nav class="lojas" aria-label="Lojas">
-  <span class="lojas-lbl">Ofertas por loja:</span>
-  <a class="loja-chip ativa" href="#" data-loja="todas">Todas</a>
-  <a class="loja-chip" href="#" data-loja="Amazon">Amazon</a>
-  <a class="loja-chip" href="#" data-loja="Mercado Livre">Mercado Livre</a>
-  <a class="loja-chip" href="#" data-loja="Shopee">Shopee</a>
-</nav>
-
-<main class="wrap">
-  <section class="hero">
-    <h1>Produtos em destaque</h1>
-    <form class="busca" id="formBusca">
-      <input type="search" id="campoBusca" placeholder="Buscar oferta… ex: geladeira, smartwatch" aria-label="Buscar oferta">
-      <button type="submit">Buscar</button>
-    </form>
-  </section>
-
-  <p class="vazio" id="msgVazio">Nenhuma oferta encontrada.</p>
-  <section class="grade" id="gradeOfertas">
-    <a class="card" href="https://meli.la/2n7e5VF" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_692594-MLB121928487411_112026-F-fone-de-ouvido-bluetooth-tws-a6s.webp" alt="Fone De Ouvido Bluetooth Tws A6s" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-60%</span><span class="when">hoje, 00:14</span></div>
-        <h3>Fone De Ouvido Bluetooth Tws A6s</h3>
-        <div class="price"><span class="old">R$ 41,67</span><span class="new">R$ 16,76</span></div>
-        <div class="tags"><span class="loja">Mercado livre</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://meli.la/3464MQk" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_879721-MLB115920850639_082026-F-copo-termico-gigante-12l-inox-com-tampa-inox-canudo-escova.webp" alt="Copo Térmico Gigante 1,2l Inox Com Tampa Inox Canudo Escova" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-51%</span><span class="when">hoje, 00:12</span></div>
-        <h3>Copo Térmico Gigante 1,2l Inox Com Tampa Inox Canudo Escova</h3>
-        <div class="price"><span class="old">R$ 99,99</span><span class="new">R$ 48,99</span></div>
-        <div class="tags"><span class="loja">Marcado livre</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://meli.la/2KYSwhA" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_936469-MLA108702635869_032026-F.webp" alt="Kit Dove Shampoo Condicionador E Máscara Nutrição+tri-óleos" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-47%</span><span class="when">hoje, 00:10</span></div>
-        <h3>Kit Dove Shampoo Condicionador E Máscara Nutrição+tri-óleos</h3>
-        <div class="price"><span class="old">R$ 129,90</span><span class="new">R$ 68,49</span></div>
-        <div class="tags"><span class="loja">Marcado livre</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://meli.la/28dkzgE" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_909562-MLA116601395230_092026-F.webp" alt="Aparelho de Jantar Sforte 30 Peças com Pratos e Taças de Vidro e Talheres em Inox" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-13%</span><span class="when">hoje, 00:08</span></div>
-        <h3>Aparelho de Jantar Sforte 30 Peças com Pratos e Taças de Vidro e Talheres em Inox</h3>
-        <div class="price"><span class="old">R$ 78,99</span><span class="new">R$ 68,99</span></div>
-        <div class="tags"><span class="coupon">🏷️ R$65,04 com Cupom por seguir a loja</span><span class="loja">Mercado livre</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://meli.la/2uQgpDi" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_876016-MLB115257401832_082026-F-extensao-filtro-linha-turbo-pd-regua-20-5-tomada-usb-inducao.webp" alt="Extensão Filtro Linha Turbo Pd Régua 20 5 Tomada Usb Indução" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-63%</span><span class="when">hoje, 00:06</span></div>
-        <h3>Extensão Filtro Linha Turbo Pd Régua 20 5 Tomada Usb Indução</h3>
-        <div class="price"><span class="old">R$ 157,78</span><span class="new">R$ 57,84</span></div>
-        <div class="tags"><span class="loja">Mercado livre</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://meli.la/1xRxd8M" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_939130-MLB117191415374_102026-F-auxiliar-partida-bateria-portatil-compressor-ar-emergencia.webp" alt="Auxiliar Partida Bateria Portátil Compressor Ar Emergência" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-68%</span><span class="when">hoje, 00:00</span></div>
-        <h3>Auxiliar Partida Bateria Portátil Compressor Ar Emergência</h3>
-        <div class="price"><span class="old">R$ 397,90</span><span class="new">R$ 128,00</span></div>
-        <div class="tags"><span class="coupon">🏷️ OFERTA IMPERDÍVEL</span><span class="loja">Marcado livre</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://meli.la/1M8ysi5" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_776719-MLB119264116448_112026-F-kit-3-bermuda-linho-masculina-praia-social-casual-verao.webp" alt="Kit 3 Bermuda Linho Masculina Praia Social Casual Verão" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-51%</span><span class="when">hoje, 23:57</span></div>
-        <h3>Kit 3 Bermuda Linho Masculina Praia Social Casual Verão</h3>
-        <div class="price"><span class="old">R$ 139,90</span><span class="new">R$ 67,98</span></div>
-        <div class="tags"><span class="loja">Mercado livre</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://meli.la/2pdaLhT" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_718294-MLB109235935132_042026-F-kit-jogo-de-soquete-catraca-14-com-46-pecas-aco-maleta-novo.webp" alt="Kit Jogo De Soquete Catraca 1/4 Com 46 Peças Aço Maleta Novo" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-52%</span><span class="when">hoje, 23:54</span></div>
-        <h3>Kit Jogo De Soquete Catraca 1/4 Com 46 Peças Aço Maleta Novo</h3>
-        <div class="price"><span class="old">R$ 48,20</span><span class="new">R$ 23,19</span></div>
-        <div class="tags"><span class="coupon">🏷️ ÚLTIMA  UNIDADE!</span><span class="loja">Mercado livre</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://meli.la/29KpQhj" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://http2.mlstatic.com/D_NQ_NP_2X_606234-MLB119488175186_112026-F-bicicleta-eletrica-s9-750w-freio--nfc-45km-2026-lancamento.webp" alt="Bicicleta Elétrica S9 750w Freio Nfc 45km 2026 Lançamento" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-30%</span><span class="when">hoje, 23:51</span></div>
-        <h3>Bicicleta Elétrica S9 750w Freio Nfc 45km 2026 Lançamento</h3>
-        <div class="price"><span class="old">R$ 6.500,00</span><span class="new">R$ 4.540,00</span></div>
-        <div class="tags"><span class="loja">Mercado livre</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://link.amazon/B00vHgnGP" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61ffQ5vP1oL._AC_SL1500_.jpg" alt="WOLFF - Garrafa Térmica de Plástico Bird Menta 1L - Enxoval - Organização - Decoração - Cozinha - Mesa Posta - Utilidades Domésticas - Perfeita Para Café e Chá" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-37%</span><span class="when">hoje, 11:50</span></div>
-        <h3>WOLFF - Garrafa Térmica de Plástico Bird Menta 1L - Enxoval - Organização - Decoração - Cozinha - Mesa Posta - Utilidades Domésticas - Perfeita Para Café e Chá</h3>
-        <div class="price"><span class="old">R$ 95,20</span><span class="new">R$ 59,84</span></div>
-        <div class="tags"><span class="loja">Amazon</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://link.amazon/B04hAwlwp" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/31xvUgXuBsL._AC_SL1080_.jpg" alt="Garrafa Térmica Kouda 660ml Branca - Ladakh" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-32%</span><span class="when">hoje, 11:48</span></div>
-        <h3>Garrafa Térmica Kouda 660ml Branca - Ladakh</h3>
-        <div class="price"><span class="old">R$ 190,97</span><span class="new">R$ 129,80</span></div>
-        <div class="tags"><span class="loja">Amazon</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://link.amazon/B0ivV18Lu" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51C7ug0Z8cL._MCnd_AC_.jpg" alt="Garrafa Térmica de Grande Capacidade 2400ml com Base Antiderrapante" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-12%</span><span class="when">hoje, 11:46</span></div>
-        <h3>Garrafa Térmica de Grande Capacidade 2400ml com Base Antiderrapante</h3>
-        <div class="price"><span class="old">R$ 138,15</span><span class="new">R$ 121,67</span></div>
-        <div class="tags"><span class="loja">Amazon</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://link.amazon/B06ash7SE" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51e5eOKmMxL._AC_SL1254_.jpg" alt="INAVA Fone de Ouvido Bluetooth 6.0, Hi-Fi, Até 55H, Resistente à Água, Bege | TWS Sem Fio, Drivers de 12 mm, 6 Microfones com IA para Chamadas Nítidas, para..." loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-14%</span><span class="when">hoje, 11:40</span></div>
-        <h3>INAVA Fone de Ouvido Bluetooth 6.0, Hi-Fi, Até 55H, Resistente à Água, Bege | TWS Sem Fio, Drivers de 12 mm, 6 Microfones com IA para Chamadas Nítidas, para...</h3>
-        <div class="price"><span class="old">R$ 75,00</span><span class="new">R$ 64,30</span></div>
-        <div class="tags"><span class="loja">Amazon</span></div>
-      </div>
-    </a>
-    <a class="card" href=":https://link.amazon/B02XBBvY4" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51ZCYgJNdsL._AC_SL1500_.jpg" alt="soundcore P20i da Anker, Fone de Ouvido Bluetooth 5.3 Sem Fio, 2 Mics IA | Bass UP, Graves Potentes, Drivers de 10mm, 30H, Resistência à Água TWS,..." loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-54%</span><span class="when">hoje, 11:38</span></div>
-        <h3>soundcore P20i da Anker, Fone de Ouvido Bluetooth 5.3 Sem Fio, 2 Mics IA | Bass UP, Graves Potentes, Drivers de 10mm, 30H, Resistência à Água TWS,...</h3>
-        <div class="price"><span class="old">R$ 249,00</span><span class="new">R$ 114,00</span></div>
-        <div class="tags"><span class="loja">Amazon</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://link.amazon/B0iYWzMJv" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51NagwwTWZL._AC_SL1200_.jpg" alt="Climatizador de Ar Frio, 60W, 4,5L, Midea Preto 110V, AKAP1" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-6%</span><span class="when">hoje, 11:35</span></div>
-        <h3>Climatizador de Ar Frio, 60W, 4,5L, Midea Preto 110V, AKAP1</h3>
-        <div class="price"><span class="old">R$ 606,28</span><span class="new">R$ 569,90</span></div>
-        <div class="tags"><span class="loja">Amazon</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://link.amazon/B0efA0NZK" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61evEYmxBZL._AC_SL1000_.jpg" alt="Echo Dot Smart speaker com Alexa, som vibrante e potente, Wi-Fi e Bluetooth | Cor Preta, com Acesso Antecipado à Alexa+" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-40%</span><span class="when">hoje, 11:33</span></div>
-        <h3>Echo Dot Smart speaker com Alexa, som vibrante e potente, Wi-Fi e Bluetooth | Cor Preta, com Acesso Antecipado à Alexa+</h3>
-        <div class="price"><span class="old">R$ 649,90</span><span class="new">R$ 389,00</span></div>
-        <div class="tags"><span class="loja">Amazon</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://link.amazon/B038v8tkS" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51zRVFcqMLL._AC_SL1500_.jpg" alt="Controle sem fio PlayStation DualSense™ – Branco" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-25%</span><span class="when">hoje, 11:31</span></div>
-        <h3>Controle sem fio PlayStation DualSense™ – Branco</h3>
-        <div class="price"><span class="old">R$ 499,90</span><span class="new">R$ 375,07</span></div>
-        <div class="tags"><span class="loja">Amazon</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/1BOUMWveEJ" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-7rbmf-lpnphojym28ufb" alt="Tablet VAIO TL10 128GB 8GB RAM, Teclado Magnético, Tela 10.4” 2K  PRETO 4g" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-24%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Tablet VAIO TL10 128GB 8GB RAM, Teclado Magnético, Tela 10.4” 2K  PRETO 4g</h3>
-        <div class="price"><span class="old">R$ 1.999,00</span><span class="new">R$ 1.520,65</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/1154ADwHZG" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/fe19ae26db645aa6e13bd3bd7c006754" alt="LIGE relogio inteligente masculino e feminino com à prova d 'água masculina Smartwatch Women relógio" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-70%</span><span class="when">hoje, 09:34</span></div>
-        <h3>LIGE relogio inteligente masculino e feminino com à prova d 'água masculina Smartwatch Women relógio</h3>
-        <div class="price"><span class="old">R$ 288,00</span><span class="new">R$ 86,90</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/qldxuwuuD" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-8258x-muc8v9a66byic8" alt="Capa Capinha Silicone Aveludada Cor PRETO BRANCO Para iPhone XR 11 12 13 14 15 16 17 PRO MAX PLUS" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-60%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Capa Capinha Silicone Aveludada Cor PRETO BRANCO Para iPhone XR 11 12 13 14 15 16 17 PRO MAX PLUS</h3>
-        <div class="price"><span class="old">R$ 20,00</span><span class="new">R$ 7,99</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/gSDlbxYFA" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-lw8nrxkqbb0yfc" alt="Apple Iphone 13 Branco 128gb Vitrine Grade A" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-36%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Apple Iphone 13 Branco 128gb Vitrine Grade A</h3>
-        <div class="price"><span class="old">R$ 3.840,00</span><span class="new">R$ 2.470,00</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/LpNMzyov4" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820ln-mrs4kxqepybq5c" alt="Relógio inteligente BETTDOW, à prova d'água IP67, tela IPS curva de 1,28 polegadas, chamadas Bluetooth, carteira eletrôn" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-54%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Relógio inteligente BETTDOW, à prova d'água IP67, tela IPS curva de 1,28 polegadas, chamadas Bluetooth, carteira eletrôn</h3>
-        <div class="price"><span class="old">R$ 300,00</span><span class="new">R$ 139,00</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/1CWyO05ay" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-lzt6wdy9ul5h68" alt="Iphone 14 Branco 128gb Apple Vitrine" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-42%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Iphone 14 Branco 128gb Apple Vitrine</h3>
-        <div class="price"><span class="old">R$ 4.620,00</span><span class="new">R$ 2.670,00</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/2LaRkfrCrO" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/cn-11134211-820l4-mndszamdy7lwe9" alt="Localizador Inteligente Google Find My Device Tag Android com Capa Magnética Protetora" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-75%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Localizador Inteligente Google Find My Device Tag Android com Capa Magnética Protetora</h3>
-        <div class="price"><span class="old">R$ 439,90</span><span class="new">R$ 109,99</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/20xbM3sTXI" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-81zu6-ml2wpzd74001e8" alt="BML Celular Galaxy S26 Ultra 512 GB+12GB De RAM (+ 4 Dinâmicas) 5G LTE-Bateria De 8000 mAh" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-62%</span><span class="when">hoje, 09:34</span></div>
-        <h3>BML Celular Galaxy S26 Ultra 512 GB+12GB De RAM (+ 4 Dinâmicas) 5G LTE-Bateria De 8000 mAh</h3>
-        <div class="price"><span class="old">R$ 3.999,00</span><span class="new">R$ 1.499,90</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/1qeB9kt6sF" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-821eu-mggyr7t5064o62" alt="Apple iPad 11 Geração A16 128GB Wi-fi Tela 11pol Original Novo Lacrado" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-29%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Apple iPad 11 Geração A16 128GB Wi-fi Tela 11pol Original Novo Lacrado</h3>
-        <div class="price"><span class="old">R$ 4.999,00</span><span class="new">R$ 3.530,00</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/1gKkxRtkDC" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820l9-mlq4pmw7n5s4fb" alt="2026 A11MINI Smartwatch relógio feminino  (coloca foto na tela) relógio inteligente esporte Nfc Android  iOS" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-62%</span><span class="when">hoje, 09:34</span></div>
-        <h3>2026 A11MINI Smartwatch relógio feminino  (coloca foto na tela) relógio inteligente esporte Nfc Android  iOS</h3>
-        <div class="price"><span class="old">R$ 499,00</span><span class="new">R$ 188,00</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/1W1Kl8uNY9" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820lx-mu3ylnn2eio080" alt="Suporte de Cabeça Universal para Smartphone iPhone Samsung Xiaomi Gravação POV Mãos Livres Ajustável" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-37%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Suporte de Cabeça Universal para Smartphone iPhone Samsung Xiaomi Gravação POV Mãos Livres Ajustável</h3>
-        <div class="price"><span class="old">R$ 79,80</span><span class="new">R$ 49,99</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/8KrethUMgP" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820m6-muemlni1ihvmfd" alt="Ventilador suporte polvo flexível portátil mesa carro bebê silencioso" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-40%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Ventilador suporte polvo flexível portátil mesa carro bebê silencioso</h3>
-        <div class="price"><span class="old">R$ 49,97</span><span class="new">R$ 29,99</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/LpNMwi1IR" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820ma-mttvkt2sobgg6e" alt="Smartphone Realme Note 70 4G 128GB 4GB RAM Tela 6.67 Preto" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-4%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Smartphone Realme Note 70 4G 128GB 4GB RAM Tela 6.67 Preto</h3>
-        <div class="price"><span class="old">R$ 1.482,71</span><span class="new">R$ 1.424,90</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/W8nZFhNxS" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-81zu6-mksnbdpyuz9cf4" alt="Tablet Xiaomi Redmi Pad 2 WIFI 256GB 128GB Versão Global Original e Lacrado com Envio Imediato e Nota Fiscal" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-40%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Tablet Xiaomi Redmi Pad 2 WIFI 256GB 128GB Versão Global Original e Lacrado com Envio Imediato e Nota Fiscal</h3>
-        <div class="price"><span class="old">R$ 2.399,90</span><span class="new">R$ 1.447,00</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/1CWyKjHyL" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134253-8259q-mr1zjhq00sgc45" alt="ZL02D Smartwatch Pulseira Inteligente Frequência Cardíaca Monitoramento Do Sono Relógio À Prova D'água Earbud" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-15%</span><span class="when">hoje, 09:34</span></div>
-        <h3>ZL02D Smartwatch Pulseira Inteligente Frequência Cardíaca Monitoramento Do Sono Relógio À Prova D'água Earbud</h3>
-        <div class="price"><span class="old">R$ 103,00</span><span class="new">R$ 87,91</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/BVxAdiedM" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-81zu3-mmx2ndobigowfe" alt="Ins Capa De Vidro Sensível Ao Gelo Avançada Para iPhone 17 16 15 14 13 ProMax Traseira Protetora Antiderrapante E anti-Q" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-50%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Ins Capa De Vidro Sensível Ao Gelo Avançada Para iPhone 17 16 15 14 13 ProMax Traseira Protetora Antiderrapante E anti-Q</h3>
-        <div class="price"><span class="old">R$ 39,80</span><span class="new">R$ 19,90</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/2LaRkcaPEl" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-lw8nrxkr4syacd" alt="Apple iPhone 13 Rosa 128gb Vitrine Grade A" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-36%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Apple iPhone 13 Rosa 128gb Vitrine Grade A</h3>
-        <div class="price"><span class="old">R$ 3.870,00</span><span class="new">R$ 2.470,00</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/2VtrwvZltm" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-821fe-mgy362sxj7ynf3" alt="Tablet 10.1” com Teclado+Mouse 6GB RAM 128GB Android 13 Câmera 50MP anjgg" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-64%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Tablet 10.1” com Teclado+Mouse 6GB RAM 128GB Android 13 Câmera 50MP anjgg</h3>
-        <div class="price"><span class="old">R$ 1.500,00</span><span class="new">R$ 538,69</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/2BH1YJb2Zg" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-7rd3u-lwmnarp8t62w3a" alt="Música Melody Kulomi Caixa Compatível Para AirPods Apple 1 2 3 Pro Pro2 Capa Com Acessórios Fones De Ouvido Gancho Bolsa" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-25%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Música Melody Kulomi Caixa Compatível Para AirPods Apple 1 2 3 Pro Pro2 Capa Com Acessórios Fones De Ouvido Gancho Bolsa</h3>
-        <div class="price"><span class="old">R$ 25,80</span><span class="new">R$ 19,35</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/1gKkxOcwaZ" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820m1-muat3wnailmrde" alt="Celular Apple iPhone 18 Pro e 18 Pro Max 256GB 512GB 5G NFC com Nota Fiscal Lançamento Envio Imediato" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-23%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Celular Apple iPhone 18 Pro e 18 Pro Max 256GB 512GB 5G NFC com Nota Fiscal Lançamento Envio Imediato</h3>
-        <div class="price"><span class="old">R$ 13.000,00</span><span class="new">R$ 10.057,00</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/1LhuYmeDGT" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/cn-11134207-820l4-moxr9uk4naby22" alt="Kit de relógio de versão mais recente 2026 com carregador de carregamento sem fio Bluetooth chamada relógio masculino fe" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-73%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Kit de relógio de versão mais recente 2026 com carregador de carregamento sem fio Bluetooth chamada relógio masculino fe</h3>
-        <div class="price"><span class="old">R$ 178,57</span><span class="new">R$ 48,99</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/1W1Kl5dZvU" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-8259c-mux5ecfw2txgd3" alt="Exclusivo ! Se Transforma Em 17 Pro Max Capa Fosca Original AG Para iPhone 18 17 16 15 14 13 12 11 Plus" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-65%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Exclusivo ! Se Transforma Em 17 Pro Max Capa Fosca Original AG Para iPhone 18 17 16 15 14 13 12 11 Plus</h3>
-        <div class="price"><span class="old">R$ 31,22</span><span class="new">R$ 10,93</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/3qPFXNUhBu" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-825at-mfy8drkp0s971e" alt="Tablet 10.1” com Teclado+Mouse 6GB RAM 128GB Android 13 Câmera 50MP ming" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-64%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Tablet 10.1” com Teclado+Mouse 6GB RAM 128GB Android 13 Câmera 50MP ming</h3>
-        <div class="price"><span class="old">R$ 1.500,00</span><span class="new">R$ 538,99</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/3LSywSWbCn" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820mb-mu4o2fitksub00" alt="Smartwatch com Chamadas Bluetooth - Bateria 710mAh, À Prova d'Água 50m, Compatível iOS/Android, Envio Rápido" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-39%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Smartwatch com Chamadas Bluetooth - Bateria 710mAh, À Prova d'Água 50m, Compatível iOS/Android, Envio Rápido</h3>
-        <div class="price"><span class="old">R$ 439,00</span><span class="new">R$ 269,00</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/3B9Yk9XEXi" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820ll-mlndfltxhq8487" alt="2026 Tablet T17 PRO MAX amx mouse teclado 12GB RAM 512GB ROM Android14 com case 10.1 polegadas câmera 32MP" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-31%</span><span class="when">hoje, 09:34</span></div>
-        <h3>2026 Tablet T17 PRO MAX amx mouse teclado 12GB RAM 512GB ROM Android14 com case 10.1 polegadas câmera 32MP</h3>
-        <div class="price"><span class="old">R$ 999,00</span><span class="new">R$ 687,90</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/2gDI9EZ8Yb" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820lx-mlm8bflaj30mbe" alt="2026 T10 Ultra Smartwatch 1 : 1 Tela Original Série 9 2.2 Polegadas Bluetooth À Prova D'água NFC" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-73%</span><span class="when">hoje, 09:34</span></div>
-        <h3>2026 T10 Ultra Smartwatch 1 : 1 Tela Original Série 9 2.2 Polegadas Bluetooth À Prova D'água NFC</h3>
-        <div class="price"><span class="old">R$ 150,00</span><span class="new">R$ 39,90</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/2qWiLXYVDc" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820ma-mt91qn8vhhxe25" alt="Carregador por Indução Sem Fio iPhone Apple Watch AirPods Estação de Carregamento 30w Com led" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-29%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Carregador por Indução Sem Fio iPhone Apple Watch AirPods Estação de Carregamento 30w Com led</h3>
-        <div class="price"><span class="old">R$ 76,90</span><span class="new">R$ 54,90</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/1CWyH6u3y" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820li-mvxhobpn87pf9d" alt="Chip Vivo Pré Pago 15 Dias Grátis Após Recarga" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-60%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Chip Vivo Pré Pago 15 Dias Grátis Após Recarga</h3>
-        <div class="price"><span class="old">R$ 29,90</span><span class="new">R$ 12,00</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/W8nZC5033" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820lg-mtnfk6ql3wg0d7" alt="Relógio Inteligente Novo 2026 Kit 8 em 1 Diversos Modos Esportivos Resistência IP67 Entrega no Dia Seguinte de São Paulo" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-48%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Relógio Inteligente Novo 2026 Kit 8 em 1 Diversos Modos Esportivos Resistência IP67 Entrega no Dia Seguinte de São Paulo</h3>
-        <div class="price"><span class="old">R$ 120,00</span><span class="new">R$ 62,98</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/LpNMt5dO0" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-82599-muj0palg6h3e7e" alt="Kit Corrente Capa K-POP BTS Para Samsung Galaxy A15 A16 A17 A07 A36 A14 S24 A32 A06 A13 A23 S20 S21 S23 Capinha" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-31%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Kit Corrente Capa K-POP BTS Para Samsung Galaxy A15 A16 A17 A07 A36 A14 S24 A32 A06 A13 A23 S20 S21 S23 Capinha</h3>
-        <div class="price"><span class="old">R$ 30,24</span><span class="new">R$ 20,99</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/qldxo3jN5" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820lh-mmg0qdkuqpz4cf" alt="Iphone 13 Branco Apple 128gb VITRINE" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-36%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Iphone 13 Branco Apple 128gb VITRINE</h3>
-        <div class="price"><span class="old">R$ 3.840,00</span><span class="new">R$ 2.470,00</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/1154A73624" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-8258o-mr8vltoqtu6ecf" alt="Kit Carregador 120W Super Turbo + Cabo USB-C Carregamento Ultra Rápido Redmi Note E Poco X7 Android" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-36%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Kit Carregador 120W Super Turbo + Cabo USB-C Carregamento Ultra Rápido Redmi Note E Poco X7 Android</h3>
-        <div class="price"><span class="old">R$ 49,90</span><span class="new">R$ 31,90</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/4VewKXplvh" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-81z1k-mifw3g727rb70d" alt="Novo Smartwatch Relógio Inteligente Assistente De Voz Bluetooth Chamada À Prova D'água Homens Mulheres Fitness Esportivo" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-54%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Novo Smartwatch Relógio Inteligente Assistente De Voz Bluetooth Chamada À Prova D'água Homens Mulheres Fitness Esportivo</h3>
-        <div class="price"><span class="old">R$ 150,00</span><span class="new">R$ 69,00</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/4LLW8EqPGe" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-8259q-muc8yhmeq1hm49" alt="Capa Capinha Silicone Aveludada Premium PRETO BRANCO Para IPhone 11 12 13 14 15 16 17 PRO MAX PLUS" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-20%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Capa Capinha Silicone Aveludada Premium PRETO BRANCO Para IPhone 11 12 13 14 15 16 17 PRO MAX PLUS</h3>
-        <div class="price"><span class="old">R$ 20,00</span><span class="new">R$ 15,99</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/5Aud7lnEZl" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/cn-11134207-820l4-mi1kybsqhlaeeb" alt="LIGE Pulseira Inteligente Health Para Homens E Mulheres-Relógio Esportivo Fitness Com Rastreamento De Calorias , À Prova" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-32%</span><span class="when">hoje, 09:34</span></div>
-        <h3>LIGE Pulseira Inteligente Health Para Homens E Mulheres-Relógio Esportivo Fitness Com Rastreamento De Calorias , À Prova</h3>
-        <div class="price"><span class="old">R$ 249,90</span><span class="new">R$ 169,90</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/50bCvSnrui" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820m4-muxnaebxw2yp80" alt="Capinha personalizada GTA VI para aparelhos Samsung/ Iphone/ Motorola/ Xiaomi/ Realme" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-1%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Capinha personalizada GTA VI para aparelhos Samsung/ Iphone/ Motorola/ Xiaomi/ Realme</h3>
-        <div class="price"><span class="old">R$ 27,90</span><span class="new">R$ 27,62</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/2gDI9AwkeE" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820mb-mor7zjewi8lfa2" alt="Kit Rádio Comunicador Walk Talk Baofeng 777s com 16 Canal Alcance de 12Km Radinho Segurança Portátil" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-9%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Kit Rádio Comunicador Walk Talk Baofeng 777s com 16 Canal Alcance de 12Km Radinho Segurança Portátil</h3>
-        <div class="price"><span class="old">R$ 150,00</span><span class="new">R$ 135,99</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/30q8XmvTyG" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-825at-mtdo6eqyj4lhc7" alt="Nunca Amarelo ! Capa Rosa Antiarranhões 2 Em 1 Para iPhone 18 17 Air 16 15 14 Plus 13 12 11 Normal Pro Max Transparente" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-69%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Nunca Amarelo ! Capa Rosa Antiarranhões 2 Em 1 Para iPhone 18 17 Air 16 15 14 Plus 13 12 11 Normal Pro Max Transparente</h3>
-        <div class="price"><span class="old">R$ 67,64</span><span class="new">R$ 20,97</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/1W1KkztgNo" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-825ap-mrlgexi6wjd4a9" alt="Tablet Pad Pro16 12inch HD Screen 8800mah 16+1024GB ROM Android 12 dual sim Wifi/5G Brinde: capa protetora e teclado" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-38%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Tablet Pad Pro16 12inch HD Screen 8800mah 16+1024GB ROM Android 12 dual sim Wifi/5G Brinde: capa protetora e teclado</h3>
-        <div class="price"><span class="old">R$ 1.299,00</span><span class="new">R$ 809,00</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/2LaRkWqVgx" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-mct73zerfncx1b" alt="Rastreador Smart Tag Mini Localizador Certificado App Oficial Distância Global GPS" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-74%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Rastreador Smart Tag Mini Localizador Certificado App Oficial Distância Global GPS</h3>
-        <div class="price"><span class="old">R$ 104,72</span><span class="new">R$ 26,99</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/2VtrwppsLy" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820mf-mtnyftmy6znk4d" alt="Suporte de celular tema GTA 6 Decoração de Mesa Gamer" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-40%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Suporte de celular tema GTA 6 Decoração de Mesa Gamer</h3>
-        <div class="price"><span class="old">R$ 29,90</span><span class="new">R$ 17,99</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/8VB55rT2B5" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820l8-mtekytj48g7692" alt="Tag de Rastreamento Para Iphone IOS Smart Tag Rastreador GPS Localizador Air Tag Find My Buscar" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-35%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Tag de Rastreamento Para Iphone IOS Smart Tag Rastreador GPS Localizador Air Tag Find My Buscar</h3>
-        <div class="price"><span class="old">R$ 59,90</span><span class="new">R$ 38,99</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/8KretYTfW2" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820lr-mrlef2z27o5ja1" alt="Kit 1/2/3 Capinha Transparente TPU Anti-Impacto para iPhone 11 12 13 14 15 16 17 Pro Max" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-70%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Kit 1/2/3 Capinha Transparente TPU Anti-Impacto para iPhone 11 12 13 14 15 16 17 Pro Max</h3>
-        <div class="price"><span class="old">R$ 30,00</span><span class="new">R$ 8,88</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/80EoUwUwBw" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-825b8-mt4yad3g58uda5" alt="Tablets Android 14 ATMPC de 7 polegadas, armazenamento de 16 GB (expansível até 256 GB), tela sensível ao toque IPS HD" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-25%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Tablets Android 14 ATMPC de 7 polegadas, armazenamento de 16 GB (expansível até 256 GB), tela sensível ao toque IPS HD</h3>
-        <div class="price"><span class="old">R$ 447,90</span><span class="new">R$ 333,99</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/9AQlt5QUp9" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820ly-mu2y5w6jtgjn9d" alt="smartwatch relogio feminino watch10max relógio digital feminino inteligente esporte Android iOS" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-68%</span><span class="when">hoje, 09:34</span></div>
-        <h3>smartwatch relogio feminino watch10max relógio digital feminino inteligente esporte Android iOS</h3>
-        <div class="price"><span class="old">R$ 39,90</span><span class="new">R$ 12,80</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/907LgmR8A6" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820mh-mui6ouulnh8h84" alt="Carregador Turbo Super Rápido 50W iPhone Fonte USB-C Rápida Cabo Lightning Apple Original PD Tipo C" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-27%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Carregador Turbo Super Rápido 50W iPhone Fonte USB-C Rápida Cabo Lightning Apple Original PD Tipo C</h3>
-        <div class="price"><span class="old">R$ 54,90</span><span class="new">R$ 39,90</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/9pgSgJNxTD" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820m6-mminidu563gg42" alt="Smartwatch Redondo Preto Bluetooth Aprova D'agua 1ATM Tela AMOLED 2026 + 2 Pulseiras Brindes" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-47%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Smartwatch Redondo Preto Bluetooth Aprova D'agua 1ATM Tela AMOLED 2026 + 2 Pulseiras Brindes</h3>
-        <div class="price"><span class="old">R$ 149,90</span><span class="new">R$ 79,90</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/9KkC5OPrU4" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/cn-11134207-820l4-mqfsgfgko93ib2" alt="Smartphone 4G/5G De Alta Qualidade Com Memória De 6.7 Polegadas 8GB + 256GB Bateria 8000mAh Android 14.0" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-60%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Smartphone 4G/5G De Alta Qualidade Com Memória De 6.7 Polegadas 8GB + 256GB Bateria 8000mAh Android 14.0</h3>
-        <div class="price"><span class="old">R$ 1.330,16</span><span class="new">R$ 529,99</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/AUw9TXLQ7H" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-825aw-mtm7aegf9slce5" alt="Relógio AURAFIT GPS, Trek 2/G12 AMOLED 1.43",3ATM,150+ Modos Esportivos,Monitor Saúde,Suporte Strava" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-50%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Relógio AURAFIT GPS, Trek 2/G12 AMOLED 1.43",3ATM,150+ Modos Esportivos,Monitor Saúde,Suporte Strava</h3>
-        <div class="price"><span class="old">R$ 599,00</span><span class="new">R$ 299,00</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/AKcjHEM3SE" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820m1-mu3zws0yw54x7c" alt="Ventilador De Ar Portátil Para Escritório Umidificador Com Led e Reservatório De Água" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-59%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Ventilador De Ar Portátil Para Escritório Umidificador Com Led e Reservatório De Água</h3>
-        <div class="price"><span class="old">R$ 52,99</span><span class="new">R$ 21,98</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/50bCv5tEzc" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-ly3mn5qwcwdz7a" alt="Corretor Postura Cinta Postural Para Coluna Corrigir Postura Protetor Lombar Corretor" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-68%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Corretor Postura Cinta Postural Para Coluna Corrigir Postura Protetor Lombar Corretor</h3>
-        <div class="price"><span class="old">R$ 50,00</span><span class="new">R$ 15,99</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/4B25vYwPgR" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-7ra3v-mbg5xql5j04le8" alt="Balança Inteligente com Bioimpedância, App Integrado e Capacidade de até 180kg" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-53%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Balança Inteligente com Bioimpedância, App Integrado e Capacidade de até 180kg</h3>
-        <div class="price"><span class="old">R$ 74,00</span><span class="new">R$ 34,98</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/40ifjFx31O" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-22100-7b7tjvynfbivb7" alt="Creatina Max Titanium 300g Pura" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-77%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Creatina Max Titanium 300g Pura</h3>
-        <div class="price"><span class="old">R$ 180,00</span><span class="new">R$ 41,00</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/4VewKAv90T" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820m1-mo3mmcjo6bk26f" alt="TOYADENT PRO Escova de Dental Com Cerdas Premium Alemãs da Pedex +Capa Protetora" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-37%</span><span class="when">hoje, 09:34</span></div>
-        <h3>TOYADENT PRO Escova de Dental Com Cerdas Premium Alemãs da Pedex +Capa Protetora</h3>
-        <div class="price"><span class="old">R$ 29,90</span><span class="new">R$ 18,90</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/4LLW7rvmLQ" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-825aw-mqxf4g52lvd21c" alt="1/2/3 Limpador de Lingua Removedor Aço Inox mal hálito" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-67%</span><span class="when">hoje, 09:34</span></div>
-        <h3>1/2/3 Limpador de Lingua Removedor Aço Inox mal hálito</h3>
-        <div class="price"><span class="old">R$ 29,99</span><span class="new">R$ 10,00</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/3VmP8Kyx2F" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134224-820lb-mqqcchjv1szl00" alt="Kit Máscara Cirúrgica Descartável Vabene Tripla com Filtro Branca Preta Rosa Uso Profissional" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-38%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Kit Máscara Cirúrgica Descartável Vabene Tripla com Filtro Branca Preta Rosa Uso Profissional</h3>
-        <div class="price"><span class="old">R$ 20,99</span><span class="new">R$ 12,99</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/3LSyw1zaNC" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-7rfhq-m94jsi5hwaol47" alt="Oxímetro de Dedo Digital Portátil | Medidor de Oxigênio SpO2 e Frequência Cardíaca com Tela LED Colorida" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-86%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Oxímetro de Dedo Digital Portátil | Medidor de Oxigênio SpO2 e Frequência Cardíaca com Tela LED Colorida</h3>
-        <div class="price"><span class="old">R$ 99,00</span><span class="new">R$ 13,99</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/3qPFWwxgMH" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-7rd6a-lv3dp6yxnoc3be" alt="Balança Corporal Bioimpedância Profissional Bluetooth" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-68%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Balança Corporal Bioimpedância Profissional Bluetooth</h3>
-        <div class="price"><span class="old">R$ 100,00</span><span class="new">R$ 32,49</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/3g5pKdyJhE" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-81z1k-mdw8f2lwhn9e47" alt="Lavitan Cabelos e Unhas 60 Cápsulas" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-25%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Lavitan Cabelos e Unhas 60 Cápsulas</h3>
-        <div class="price"><span class="old">R$ 21,46</span><span class="new">R$ 15,99</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/2qWiL71UO3" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820ld-ms0e8jfsnb45e1" alt="Creatina Monohidratada Pura 1kg, 500g, 600, 300g, 300g Refil e 150g - Dark Lab" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-14%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Creatina Monohidratada Pura 1kg, 500g, 600, 300g, 300g Refil e 150g - Dark Lab</h3>
-        <div class="price"><span class="old">R$ 34,90</span><span class="new">R$ 29,90</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/2gDI8o27j0" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820lp-mq3kdrcwzhmr8e" alt="Clareador De Axilas, Virilhas, Corporal e Íntimo - Clear Beauty" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-85%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Clareador De Axilas, Virilhas, Corporal e Íntimo - Clear Beauty</h3>
-        <div class="price"><span class="old">R$ 159,90</span><span class="new">R$ 23,99</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/3B9Yjj0Di5" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-825zq-mm36v4rd0s8x39" alt="Massegeador de Pescoço 8 Pontos Aquecimento Relaxamento Tensão Ombro Mãos Massagem Alívio" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-60%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Massegeador de Pescoço 8 Pontos Aquecimento Relaxamento Tensão Ombro Mãos Massagem Alívio</h3>
-        <div class="price"><span class="old">R$ 199,99</span><span class="new">R$ 79,98</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/30q8XQ0r32" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820m8-mrhjp42rilfp7e" alt="FitHair AlwaysFit  | Biotina + Zinco + Selênio + Ferro + Cobre + Cisteína + Vitaminas | 30 Cápsulas" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-29%</span><span class="when">hoje, 09:34</span></div>
-        <h3>FitHair AlwaysFit  | Biotina + Zinco + Selênio + Ferro + Cobre + Cisteína + Vitaminas | 30 Cápsulas</h3>
-        <div class="price"><span class="old">R$ 69,90</span><span class="new">R$ 49,90</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/2BH1Xt41jr" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-m94shi4qyr0902" alt="Monitor De Pressão Arterial De Pulso Recarregável Alta XYY-2551" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-80%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Monitor De Pressão Arterial De Pulso Recarregável Alta XYY-2551</h3>
-        <div class="price"><span class="old">R$ 200,00</span><span class="new">R$ 39,88</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/20xbLa4f4o" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-81z1k-mdz4bsq0i29s68" alt="Lavitan Cabelos e Unhas 30 Comprimidos - Cimed" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-56%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Lavitan Cabelos e Unhas 30 Comprimidos - Cimed</h3>
-        <div class="price"><span class="old">R$ 22,59</span><span class="new">R$ 9,99</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/2VtrwV2l3t" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820ln-mux80eaz81dtc0" alt="OralGos Escova de Dente Deep Cleaning Pacote Familiar Com 6 Unidades" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-40%</span><span class="when">hoje, 09:34</span></div>
-        <h3>OralGos Escova de Dente Deep Cleaning Pacote Familiar Com 6 Unidades</h3>
-        <div class="price"><span class="old">R$ 49,90</span><span class="new">R$ 29,90</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/2LaRkC3OOq" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/sg-11134201-825bc-msdjt1q120i2a9" alt="Creatina Monohidratada - Growth Supplements - Sem sabor em pó" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-5%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Creatina Monohidratada - Growth Supplements - Sem sabor em pó</h3>
-        <div class="price"><span class="old">R$ 39,90</span><span class="new">R$ 37,90</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/1W1Kkf6Z5f" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820m7-mujaaapi26m844" alt="Creatina Suplemento Monohidratada em Pó 100% Pura Importada - Soldiers Nutrition" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-72%</span><span class="when">hoje, 09:34</span></div>
-        <h3>Creatina Suplemento Monohidratada em Pó 100% Pura Importada - Soldiers Nutrition</h3>
-        <div class="price"><span class="old">R$ 249,90</span><span class="new">R$ 69,90</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-    <a class="card" href="https://s.shopee.com.br/1LhuYM7CQc" target="_blank" rel="noopener noreferrer">
-      <div class="foto"><img src="https://down-br.img.susercontent.com/file/br-11134207-820m6-mqr76qfkkmpv2d" alt="TOYADENT Pasta Espuma Muda de Cor, Refresca o Hálito, 90g" loading="lazy"></div>
-      <div class="corpo">
-        <div class="linha1"><span class="off">-50%</span><span class="when">hoje, 09:34</span></div>
-        <h3>TOYADENT Pasta Espuma Muda de Cor, Refresca o Hálito, 90g</h3>
-        <div class="price"><span class="old">R$ 39,90</span><span class="new">R$ 19,90</span></div>
-        <div class="tags"><span class="loja">Shopee</span></div>
-      </div>
-    </a>
-  </section>
-
-  <section class="cta-grupo" aria-label="Comunidade de ofertas">
-    <h2>As melhores acabam em minutos.</h2>
-    <p>Quem está no grupo recebe antes — com link e cupom prontos.</p>
-    <a class="btn-cta" href="https://whatsapp.com/channel/0029VbDk2y12f3EGAlIf1c1z" target="_blank" rel="noopener noreferrer">🏷️ acesse o canal de ofertas no canal whatsApp</a>
-  </section>
-</main>
-
-<footer class="rodape">
-  <div class="rodape-inner">
-    <p>Como participante do Programa de Associados da Amazon, sou remunerado pelas compras qualificadas efetuadas. Os links de Mercado Livre, Magalu e Shopee também são de afiliado — você não paga nada a mais por isso, e é o que mantém tudo grátis.</p>
-    <p>Os preços e a disponibilidade dos produtos estão corretos na data/horário indicados em cada oferta e poderão sofrer alterações. O preço e a disponibilidade exibidos na loja no momento da compra são os que valem.</p>
-    <p class="rodape-copy">© 2026 Achadinhos Oceano · <a href="https://whatsapp.com/channel/0029VbDk2y12f3EGAlIf1c1z" target="_blank" rel="noopener noreferrer">Grupo do WhatsApp</a> · <a href="https://www.instagram.com/vitrine_storeshop?knvt=MTRxb3RjcWhyM29sbQ==" target="_blank" rel="noopener noreferrer">Instagram</a> · <a href="#">Privacidade</a></p>
-  </div>
-</footer>
-
-<script>
-  const campoBusca = document.getElementById('campoBusca');
-  const formBusca = document.getElementById('formBusca');
-  const cards = document.querySelectorAll('.card');
-  const msgVazio = document.getElementById('msgVazio');
-  const botoesLoja = document.querySelectorAll('.loja-chip');
-  let lojaAtual = 'todas';
-
-  function filtrar() {
-    const termo = campoBusca.value.toLowerCase().trim();
-    let visiveis = 0;
-    cards.forEach(card => {
-      const titulo = card.querySelector('h3').textContent.toLowerCase();
-      const lojaCard = card.querySelector('.loja')?.textContent.trim().toLowerCase() || '';
-      const okTexto = titulo.includes(termo);
-      const okLoja = lojaAtual === 'todas' || lojaCard === lojaAtual.toLowerCase();
-      const mostrar = okTexto && okLoja;
-      card.style.display = mostrar ? 'flex' : 'none';
-      if (mostrar) visiveis++;
-    });
-    msgVazio.style.display = visiveis === 0 ? 'block' : 'none';
+  {
+    "titulo": "Ventilador Mondial 30cm Vsp 30 B 60hz Loi",
+    "preco_antigo": 197.99,
+    "preco_novo": 145.99,
+    "horario": "hoje, 09:48",
+    "loja": "shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820lg-mralqrfevhfp9f",
+    "link": "https://s.shopee.com.br/5qAN2jlMqz"
+  },
+ 
+  {
+    "titulo": "Fone De Ouvido Bluetooth Tws A6s",
+    "preco_antigo": 41.67,
+    "preco_novo": 16.76,
+    "horario": "hoje, 00:14",
+    "loja": "Mercado livre",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_692594-MLB121928487411_112026-F-fone-de-ouvido-bluetooth-tws-a6s.webp",
+    "link": "https://meli.la/2n7e5VF"
+  },
+  {
+    "titulo": "Copo Térmico Gigante 1,2l Inox Com Tampa Inox Canudo Escova",
+    "preco_antigo": 99.99,
+    "preco_novo": 48.99,
+    "horario": "hoje, 00:12",
+    "loja": "Marcado livre",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_879721-MLB115920850639_082026-F-copo-termico-gigante-12l-inox-com-tampa-inox-canudo-escova.webp",
+    "link": "https://meli.la/3464MQk"
+  },
+  {
+    "titulo": "Kit Dove Shampoo Condicionador E Máscara Nutrição+tri-óleos",
+    "preco_antigo": 129.9,
+    "preco_novo": 68.49,
+    "horario": "hoje, 00:10",
+    "loja": "Marcado livre",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_936469-MLA108702635869_032026-F.webp",
+    "link": "https://meli.la/2KYSwhA"
+  },
+  {
+    "titulo": "Aparelho de Jantar Sforte 30 Peças com Pratos e Taças de Vidro e Talheres em Inox",
+    "preco_antigo": 78.99,
+    "preco_novo": 68.99,
+    "horario": "hoje, 00:08",
+    "loja": "Mercado livre",
+    "selo": "",
+    "cupom": "R$65,04 com Cupom por seguir a loja",
+    "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_909562-MLA116601395230_092026-F.webp",
+    "link": "https://meli.la/28dkzgE"
+  },
+  {
+    "titulo": "Extensão Filtro Linha Turbo Pd Régua 20 5 Tomada Usb Indução",
+    "preco_antigo": 157.78,
+    "preco_novo": 57.84,
+    "horario": "hoje, 00:06",
+    "loja": "Mercado livre",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_876016-MLB115257401832_082026-F-extensao-filtro-linha-turbo-pd-regua-20-5-tomada-usb-inducao.webp",
+    "link": "https://meli.la/2uQgpDi"
+  },
+  {
+    "titulo": "Auxiliar Partida Bateria Portátil Compressor Ar Emergência",
+    "preco_antigo": 397.9,
+    "preco_novo": 128.0,
+    "horario": "hoje, 00:00",
+    "loja": "Marcado livre",
+    "selo": "",
+    "cupom": "OFERTA IMPERDÍVEL",
+    "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_939130-MLB117191415374_102026-F-auxiliar-partida-bateria-portatil-compressor-ar-emergencia.webp",
+    "link": "https://meli.la/1xRxd8M"
+  },
+  {
+    "titulo": "Kit 3 Bermuda Linho Masculina Praia Social Casual Verão",
+    "preco_antigo": 139.9,
+    "preco_novo": 67.98,
+    "horario": "hoje, 23:57",
+    "loja": "Mercado livre",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_776719-MLB119264116448_112026-F-kit-3-bermuda-linho-masculina-praia-social-casual-verao.webp",
+    "link": "https://meli.la/1M8ysi5"
+  },
+  {
+    "titulo": "Kit Jogo De Soquete Catraca 1/4 Com 46 Peças Aço Maleta Novo",
+    "preco_antigo": 48.2,
+    "preco_novo": 23.19,
+    "horario": "hoje, 23:54",
+    "loja": "Mercado livre",
+    "selo": "",
+    "cupom": "ÚLTIMA  UNIDADE!",
+    "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_718294-MLB109235935132_042026-F-kit-jogo-de-soquete-catraca-14-com-46-pecas-aco-maleta-novo.webp",
+    "link": "https://meli.la/2pdaLhT"
+  },
+  {
+    "titulo": "Bicicleta Elétrica S9 750w Freio Nfc 45km 2026 Lançamento",
+    "preco_antigo": 6500.0,
+    "preco_novo": 4540.0,
+    "horario": "hoje, 23:51",
+    "loja": "Mercado livre",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_606234-MLB119488175186_112026-F-bicicleta-eletrica-s9-750w-freio--nfc-45km-2026-lancamento.webp",
+    "link": "https://meli.la/29KpQhj"
+  },
+  {
+    "titulo": "WOLFF - Garrafa Térmica de Plástico Bird Menta 1L - Enxoval - Organização - Decoração - Cozinha - Mesa Posta - Utilidades Domésticas - Perfeita Para Café e Chá",
+    "preco_antigo": 95.2,
+    "preco_novo": 59.84,
+    "horario": "hoje, 11:50",
+    "loja": "Amazon",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61ffQ5vP1oL._AC_SL1500_.jpg",
+    "link": "https://link.amazon/B00vHgnGP"
+  },
+  {
+    "titulo": "Garrafa Térmica Kouda 660ml Branca - Ladakh",
+    "preco_antigo": 190.97,
+    "preco_novo": 129.8,
+    "horario": "hoje, 11:48",
+    "loja": "Amazon",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/31xvUgXuBsL._AC_SL1080_.jpg",
+    "link": "https://link.amazon/B04hAwlwp"
+  },
+  {
+    "titulo": "Garrafa Térmica de Grande Capacidade 2400ml com Base Antiderrapante",
+    "preco_antigo": 138.15,
+    "preco_novo": 121.67,
+    "horario": "hoje, 11:46",
+    "loja": "Amazon",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51C7ug0Z8cL._MCnd_AC_.jpg",
+    "link": "https://link.amazon/B0ivV18Lu"
+  },
+  {
+    "titulo": "INAVA Fone de Ouvido Bluetooth 6.0, Hi-Fi, Até 55H, Resistente à Água, Bege | TWS Sem Fio, Drivers de 12 mm, 6 Microfones com IA para Chamadas Nítidas, para...",
+    "preco_antigo": 75.0,
+    "preco_novo": 64.3,
+    "horario": "hoje, 11:40",
+    "loja": "Amazon",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51e5eOKmMxL._AC_SL1254_.jpg",
+    "link": "https://link.amazon/B06ash7SE"
+  },
+  {
+    "titulo": "soundcore P20i da Anker, Fone de Ouvido Bluetooth 5.3 Sem Fio, 2 Mics IA | Bass UP, Graves Potentes, Drivers de 10mm, 30H, Resistência à Água TWS,...",
+    "preco_antigo": 249.0,
+    "preco_novo": 114.0,
+    "horario": "hoje, 11:38",
+    "loja": "Amazon",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51ZCYgJNdsL._AC_SL1500_.jpg",
+    "link": ":https://link.amazon/B02XBBvY4"
+  },
+  {
+    "titulo": "Climatizador de Ar Frio, 60W, 4,5L, Midea Preto 110V, AKAP1",
+    "preco_antigo": 606.28,
+    "preco_novo": 569.9,
+    "horario": "hoje, 11:35",
+    "loja": "Amazon",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51NagwwTWZL._AC_SL1200_.jpg",
+    "link": "https://link.amazon/B0iYWzMJv"
+  },
+  {
+    "titulo": "Echo Dot Smart speaker com Alexa, som vibrante e potente, Wi-Fi e Bluetooth | Cor Preta, com Acesso Antecipado à Alexa+",
+    "preco_antigo": 649.9,
+    "preco_novo": 389.0,
+    "horario": "hoje, 11:33",
+    "loja": "Amazon",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61evEYmxBZL._AC_SL1000_.jpg",
+    "link": "https://link.amazon/B0efA0NZK"
+  },
+  {
+    "titulo": "Controle sem fio PlayStation DualSense™ – Branco",
+    "preco_antigo": 499.9,
+    "preco_novo": 375.07,
+    "horario": "hoje, 11:31",
+    "loja": "Amazon",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/51zRVFcqMLL._AC_SL1500_.jpg",
+    "link": "https://link.amazon/B038v8tkS"
+  },
+  {
+    "titulo": "Tablet VAIO TL10 128GB 8GB RAM, Teclado Magnético, Tela 10.4” 2K  PRETO 4g",
+    "preco_antigo": 1999.0,
+    "preco_novo": 1520.65,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-7rbmf-lpnphojym28ufb",
+    "link": "https://s.shopee.com.br/1BOUMWveEJ"
+  },
+  {
+    "titulo": "LIGE relogio inteligente masculino e feminino com à prova d 'água masculina Smartwatch Women relógio",
+    "preco_antigo": 288.0,
+    "preco_novo": 86.9,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/fe19ae26db645aa6e13bd3bd7c006754",
+    "link": "https://s.shopee.com.br/1154ADwHZG"
+  },
+  {
+    "titulo": "Capa Capinha Silicone Aveludada Cor PRETO BRANCO Para iPhone XR 11 12 13 14 15 16 17 PRO MAX PLUS",
+    "preco_antigo": 20.0,
+    "preco_novo": 7.99,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-8258x-muc8v9a66byic8",
+    "link": "https://s.shopee.com.br/qldxuwuuD"
+  },
+  {
+    "titulo": "Apple Iphone 13 Branco 128gb Vitrine Grade A",
+    "preco_antigo": 3840.0,
+    "preco_novo": 2470.0,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lw8nrxkqbb0yfc",
+    "link": "https://s.shopee.com.br/gSDlbxYFA"
+  },
+  {
+    "titulo": "Relógio inteligente BETTDOW, à prova d'água IP67, tela IPS curva de 1,28 polegadas, chamadas Bluetooth, carteira eletrôn",
+    "preco_antigo": 300.0,
+    "preco_novo": 139.0,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820ln-mrs4kxqepybq5c",
+    "link": "https://s.shopee.com.br/LpNMzyov4"
+  },
+  {
+    "titulo": "Iphone 14 Branco 128gb Apple Vitrine",
+    "preco_antigo": 4620.0,
+    "preco_novo": 2670.0,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lzt6wdy9ul5h68",
+    "link": "https://s.shopee.com.br/1CWyO05ay"
+  },
+  {
+    "titulo": "Localizador Inteligente Google Find My Device Tag Android com Capa Magnética Protetora",
+    "preco_antigo": 439.9,
+    "preco_novo": 109.99,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/cn-11134211-820l4-mndszamdy7lwe9",
+    "link": "https://s.shopee.com.br/2LaRkfrCrO"
+  },
+  {
+    "titulo": "BML Celular Galaxy S26 Ultra 512 GB+12GB De RAM (+ 4 Dinâmicas) 5G LTE-Bateria De 8000 mAh",
+    "preco_antigo": 3999.0,
+    "preco_novo": 1499.9,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-81zu6-ml2wpzd74001e8",
+    "link": "https://s.shopee.com.br/20xbM3sTXI"
+  },
+  {
+    "titulo": "Apple iPad 11 Geração A16 128GB Wi-fi Tela 11pol Original Novo Lacrado",
+    "preco_antigo": 4999.0,
+    "preco_novo": 3530.0,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-821eu-mggyr7t5064o62",
+    "link": "https://s.shopee.com.br/1qeB9kt6sF"
+  },
+  {
+    "titulo": "2026 A11MINI Smartwatch relógio feminino  (coloca foto na tela) relógio inteligente esporte Nfc Android  iOS",
+    "preco_antigo": 499.0,
+    "preco_novo": 188.0,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820l9-mlq4pmw7n5s4fb",
+    "link": "https://s.shopee.com.br/1gKkxRtkDC"
+  },
+  {
+    "titulo": "Suporte de Cabeça Universal para Smartphone iPhone Samsung Xiaomi Gravação POV Mãos Livres Ajustável",
+    "preco_antigo": 79.8,
+    "preco_novo": 49.99,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820lx-mu3ylnn2eio080",
+    "link": "https://s.shopee.com.br/1W1Kl8uNY9"
+  },
+  {
+    "titulo": "Ventilador suporte polvo flexível portátil mesa carro bebê silencioso",
+    "preco_antigo": 49.97,
+    "preco_novo": 29.99,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820m6-muemlni1ihvmfd",
+    "link": "https://s.shopee.com.br/8KrethUMgP"
+  },
+  {
+    "titulo": "Smartphone Realme Note 70 4G 128GB 4GB RAM Tela 6.67 Preto",
+    "preco_antigo": 1482.71,
+    "preco_novo": 1424.9,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820ma-mttvkt2sobgg6e",
+    "link": "https://s.shopee.com.br/LpNMwi1IR"
+  },
+  {
+    "titulo": "Tablet Xiaomi Redmi Pad 2 WIFI 256GB 128GB Versão Global Original e Lacrado com Envio Imediato e Nota Fiscal",
+    "preco_antigo": 2399.9,
+    "preco_novo": 1447.0,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-81zu6-mksnbdpyuz9cf4",
+    "link": "https://s.shopee.com.br/W8nZFhNxS"
+  },
+  {
+    "titulo": "ZL02D Smartwatch Pulseira Inteligente Frequência Cardíaca Monitoramento Do Sono Relógio À Prova D'água Earbud",
+    "preco_antigo": 103.0,
+    "preco_novo": 87.91,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134253-8259q-mr1zjhq00sgc45",
+    "link": "https://s.shopee.com.br/1CWyKjHyL"
+  },
+  {
+    "titulo": "Ins Capa De Vidro Sensível Ao Gelo Avançada Para iPhone 17 16 15 14 13 ProMax Traseira Protetora Antiderrapante E anti-Q",
+    "preco_antigo": 39.8,
+    "preco_novo": 19.9,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-81zu3-mmx2ndobigowfe",
+    "link": "https://s.shopee.com.br/BVxAdiedM"
+  },
+  {
+    "titulo": "Apple iPhone 13 Rosa 128gb Vitrine Grade A",
+    "preco_antigo": 3870.0,
+    "preco_novo": 2470.0,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-lw8nrxkr4syacd",
+    "link": "https://s.shopee.com.br/2LaRkcaPEl"
+  },
+  {
+    "titulo": "Tablet 10.1” com Teclado+Mouse 6GB RAM 128GB Android 13 Câmera 50MP anjgg",
+    "preco_antigo": 1500.0,
+    "preco_novo": 538.69,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-821fe-mgy362sxj7ynf3",
+    "link": "https://s.shopee.com.br/2VtrwvZltm"
+  },
+  {
+    "titulo": "Música Melody Kulomi Caixa Compatível Para AirPods Apple 1 2 3 Pro Pro2 Capa Com Acessórios Fones De Ouvido Gancho Bolsa",
+    "preco_antigo": 25.8,
+    "preco_novo": 19.35,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-7rd3u-lwmnarp8t62w3a",
+    "link": "https://s.shopee.com.br/2BH1YJb2Zg"
+  },
+  {
+    "titulo": "Celular Apple iPhone 18 Pro e 18 Pro Max 256GB 512GB 5G NFC com Nota Fiscal Lançamento Envio Imediato",
+    "preco_antigo": 13000.0,
+    "preco_novo": 10057.0,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820m1-muat3wnailmrde",
+    "link": "https://s.shopee.com.br/1gKkxOcwaZ"
+  },
+  {
+    "titulo": "Kit de relógio de versão mais recente 2026 com carregador de carregamento sem fio Bluetooth chamada relógio masculino fe",
+    "preco_antigo": 178.57,
+    "preco_novo": 48.99,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/cn-11134207-820l4-moxr9uk4naby22",
+    "link": "https://s.shopee.com.br/1LhuYmeDGT"
+  },
+  {
+    "titulo": "Exclusivo ! Se Transforma Em 17 Pro Max Capa Fosca Original AG Para iPhone 18 17 16 15 14 13 12 11 Plus",
+    "preco_antigo": 31.22,
+    "preco_novo": 10.93,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-8259c-mux5ecfw2txgd3",
+    "link": "https://s.shopee.com.br/1W1Kl5dZvU"
+  },
+  {
+    "titulo": "Tablet 10.1” com Teclado+Mouse 6GB RAM 128GB Android 13 Câmera 50MP ming",
+    "preco_antigo": 1500.0,
+    "preco_novo": 538.99,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-825at-mfy8drkp0s971e",
+    "link": "https://s.shopee.com.br/3qPFXNUhBu"
+  },
+  {
+    "titulo": "Smartwatch com Chamadas Bluetooth - Bateria 710mAh, À Prova d'Água 50m, Compatível iOS/Android, Envio Rápido",
+    "preco_antigo": 439.0,
+    "preco_novo": 269.0,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820mb-mu4o2fitksub00",
+    "link": "https://s.shopee.com.br/3LSywSWbCn"
+  },
+  {
+    "titulo": "2026 Tablet T17 PRO MAX amx mouse teclado 12GB RAM 512GB ROM Android14 com case 10.1 polegadas câmera 32MP",
+    "preco_antigo": 999.0,
+    "preco_novo": 687.9,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820ll-mlndfltxhq8487",
+    "link": "https://s.shopee.com.br/3B9Yk9XEXi"
+  },
+  {
+    "titulo": "2026 T10 Ultra Smartwatch 1 : 1 Tela Original Série 9 2.2 Polegadas Bluetooth À Prova D'água NFC",
+    "preco_antigo": 150.0,
+    "preco_novo": 39.9,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820lx-mlm8bflaj30mbe",
+    "link": "https://s.shopee.com.br/2gDI9EZ8Yb"
+  },
+  {
+    "titulo": "Carregador por Indução Sem Fio iPhone Apple Watch AirPods Estação de Carregamento 30w Com led",
+    "preco_antigo": 76.9,
+    "preco_novo": 54.9,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820ma-mt91qn8vhhxe25",
+    "link": "https://s.shopee.com.br/2qWiLXYVDc"
+  },
+  {
+    "titulo": "Chip Vivo Pré Pago 15 Dias Grátis Após Recarga",
+    "preco_antigo": 29.9,
+    "preco_novo": 12.0,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820li-mvxhobpn87pf9d",
+    "link": "https://s.shopee.com.br/1CWyH6u3y"
+  },
+  {
+    "titulo": "Relógio Inteligente Novo 2026 Kit 8 em 1 Diversos Modos Esportivos Resistência IP67 Entrega no Dia Seguinte de São Paulo",
+    "preco_antigo": 120.0,
+    "preco_novo": 62.98,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820lg-mtnfk6ql3wg0d7",
+    "link": "https://s.shopee.com.br/W8nZC5033"
+  },
+  {
+    "titulo": "Kit Corrente Capa K-POP BTS Para Samsung Galaxy A15 A16 A17 A07 A36 A14 S24 A32 A06 A13 A23 S20 S21 S23 Capinha",
+    "preco_antigo": 30.24,
+    "preco_novo": 20.99,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-82599-muj0palg6h3e7e",
+    "link": "https://s.shopee.com.br/LpNMt5dO0"
+  },
+  {
+    "titulo": "Iphone 13 Branco Apple 128gb VITRINE",
+    "preco_antigo": 3840.0,
+    "preco_novo": 2470.0,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820lh-mmg0qdkuqpz4cf",
+    "link": "https://s.shopee.com.br/qldxo3jN5"
+  },
+  {
+    "titulo": "Kit Carregador 120W Super Turbo + Cabo USB-C Carregamento Ultra Rápido Redmi Note E Poco X7 Android",
+    "preco_antigo": 49.9,
+    "preco_novo": 31.9,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-8258o-mr8vltoqtu6ecf",
+    "link": "https://s.shopee.com.br/1154A73624"
+  },
+  {
+    "titulo": "Novo Smartwatch Relógio Inteligente Assistente De Voz Bluetooth Chamada À Prova D'água Homens Mulheres Fitness Esportivo",
+    "preco_antigo": 150.0,
+    "preco_novo": 69.0,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-81z1k-mifw3g727rb70d",
+    "link": "https://s.shopee.com.br/4VewKXplvh"
+  },
+  {
+    "titulo": "Capa Capinha Silicone Aveludada Premium PRETO BRANCO Para IPhone 11 12 13 14 15 16 17 PRO MAX PLUS",
+    "preco_antigo": 20.0,
+    "preco_novo": 15.99,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-8259q-muc8yhmeq1hm49",
+    "link": "https://s.shopee.com.br/4LLW8EqPGe"
+  },
+  {
+    "titulo": "LIGE Pulseira Inteligente Health Para Homens E Mulheres-Relógio Esportivo Fitness Com Rastreamento De Calorias , À Prova",
+    "preco_antigo": 249.9,
+    "preco_novo": 169.9,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/cn-11134207-820l4-mi1kybsqhlaeeb",
+    "link": "https://s.shopee.com.br/5Aud7lnEZl"
+  },
+  {
+    "titulo": "Capinha personalizada GTA VI para aparelhos Samsung/ Iphone/ Motorola/ Xiaomi/ Realme",
+    "preco_antigo": 27.9,
+    "preco_novo": 27.62,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820m4-muxnaebxw2yp80",
+    "link": "https://s.shopee.com.br/50bCvSnrui"
+  },
+  {
+    "titulo": "Kit Rádio Comunicador Walk Talk Baofeng 777s com 16 Canal Alcance de 12Km Radinho Segurança Portátil",
+    "preco_antigo": 150.0,
+    "preco_novo": 135.99,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820mb-mor7zjewi8lfa2",
+    "link": "https://s.shopee.com.br/2gDI9AwkeE"
+  },
+  {
+    "titulo": "Nunca Amarelo ! Capa Rosa Antiarranhões 2 Em 1 Para iPhone 18 17 Air 16 15 14 Plus 13 12 11 Normal Pro Max Transparente",
+    "preco_antigo": 67.64,
+    "preco_novo": 20.97,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-825at-mtdo6eqyj4lhc7",
+    "link": "https://s.shopee.com.br/30q8XmvTyG"
+  },
+  {
+    "titulo": "Tablet Pad Pro16 12inch HD Screen 8800mah 16+1024GB ROM Android 12 dual sim Wifi/5G Brinde: capa protetora e teclado",
+    "preco_antigo": 1299.0,
+    "preco_novo": 809.0,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-825ap-mrlgexi6wjd4a9",
+    "link": "https://s.shopee.com.br/1W1KkztgNo"
+  },
+  {
+    "titulo": "Rastreador Smart Tag Mini Localizador Certificado App Oficial Distância Global GPS",
+    "preco_antigo": 104.72,
+    "preco_novo": 26.99,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-mct73zerfncx1b",
+    "link": "https://s.shopee.com.br/2LaRkWqVgx"
+  },
+  {
+    "titulo": "Suporte de celular tema GTA 6 Decoração de Mesa Gamer",
+    "preco_antigo": 29.9,
+    "preco_novo": 17.99,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820mf-mtnyftmy6znk4d",
+    "link": "https://s.shopee.com.br/2VtrwppsLy"
+  },
+  {
+    "titulo": "Tag de Rastreamento Para Iphone IOS Smart Tag Rastreador GPS Localizador Air Tag Find My Buscar",
+    "preco_antigo": 59.9,
+    "preco_novo": 38.99,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820l8-mtekytj48g7692",
+    "link": "https://s.shopee.com.br/8VB55rT2B5"
+  },
+  {
+    "titulo": "Kit 1/2/3 Capinha Transparente TPU Anti-Impacto para iPhone 11 12 13 14 15 16 17 Pro Max",
+    "preco_antigo": 30.0,
+    "preco_novo": 8.88,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820lr-mrlef2z27o5ja1",
+    "link": "https://s.shopee.com.br/8KretYTfW2"
+  },
+  {
+    "titulo": "Tablets Android 14 ATMPC de 7 polegadas, armazenamento de 16 GB (expansível até 256 GB), tela sensível ao toque IPS HD",
+    "preco_antigo": 447.9,
+    "preco_novo": 333.99,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-825b8-mt4yad3g58uda5",
+    "link": "https://s.shopee.com.br/80EoUwUwBw"
+  },
+  {
+    "titulo": "smartwatch relogio feminino watch10max relógio digital feminino inteligente esporte Android iOS",
+    "preco_antigo": 39.9,
+    "preco_novo": 12.8,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820ly-mu2y5w6jtgjn9d",
+    "link": "https://s.shopee.com.br/9AQlt5QUp9"
+  },
+  {
+    "titulo": "Carregador Turbo Super Rápido 50W iPhone Fonte USB-C Rápida Cabo Lightning Apple Original PD Tipo C",
+    "preco_antigo": 54.9,
+    "preco_novo": 39.9,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820mh-mui6ouulnh8h84",
+    "link": "https://s.shopee.com.br/907LgmR8A6"
+  },
+  {
+    "titulo": "Smartwatch Redondo Preto Bluetooth Aprova D'agua 1ATM Tela AMOLED 2026 + 2 Pulseiras Brindes",
+    "preco_antigo": 149.9,
+    "preco_novo": 79.9,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820m6-mminidu563gg42",
+    "link": "https://s.shopee.com.br/9pgSgJNxTD"
+  },
+  {
+    "titulo": "Smartphone 4G/5G De Alta Qualidade Com Memória De 6.7 Polegadas 8GB + 256GB Bateria 8000mAh Android 14.0",
+    "preco_antigo": 1330.16,
+    "preco_novo": 529.99,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/cn-11134207-820l4-mqfsgfgko93ib2",
+    "link": "https://s.shopee.com.br/9KkC5OPrU4"
+  },
+  {
+    "titulo": "Relógio AURAFIT GPS, Trek 2/G12 AMOLED 1.43\",3ATM,150+ Modos Esportivos,Monitor Saúde,Suporte Strava",
+    "preco_antigo": 599.0,
+    "preco_novo": 299.0,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-825aw-mtm7aegf9slce5",
+    "link": "https://s.shopee.com.br/AUw9TXLQ7H"
+  },
+  {
+    "titulo": "Ventilador De Ar Portátil Para Escritório Umidificador Com Led e Reservatório De Água",
+    "preco_antigo": 52.99,
+    "preco_novo": 21.98,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820m1-mu3zws0yw54x7c",
+    "link": "https://s.shopee.com.br/AKcjHEM3SE"
+  },
+  {
+    "titulo": "Corretor Postura Cinta Postural Para Coluna Corrigir Postura Protetor Lombar Corretor",
+    "preco_antigo": 50.0,
+    "preco_novo": 15.99,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-ly3mn5qwcwdz7a",
+    "link": "https://s.shopee.com.br/50bCv5tEzc"
+  },
+  {
+    "titulo": "Balança Inteligente com Bioimpedância, App Integrado e Capacidade de até 180kg",
+    "preco_antigo": 74.0,
+    "preco_novo": 34.98,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-7ra3v-mbg5xql5j04le8",
+    "link": "https://s.shopee.com.br/4B25vYwPgR"
+  },
+  {
+    "titulo": "Creatina Max Titanium 300g Pura",
+    "preco_antigo": 180.0,
+    "preco_novo": 41.0,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-22100-7b7tjvynfbivb7",
+    "link": "https://s.shopee.com.br/40ifjFx31O"
+  },
+  {
+    "titulo": "TOYADENT PRO Escova de Dental Com Cerdas Premium Alemãs da Pedex +Capa Protetora",
+    "preco_antigo": 29.9,
+    "preco_novo": 18.9,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820m1-mo3mmcjo6bk26f",
+    "link": "https://s.shopee.com.br/4VewKAv90T"
+  },
+  {
+    "titulo": "1/2/3 Limpador de Lingua Removedor Aço Inox mal hálito",
+    "preco_antigo": 29.99,
+    "preco_novo": 10.0,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-825aw-mqxf4g52lvd21c",
+    "link": "https://s.shopee.com.br/4LLW7rvmLQ"
+  },
+  {
+    "titulo": "Kit Máscara Cirúrgica Descartável Vabene Tripla com Filtro Branca Preta Rosa Uso Profissional",
+    "preco_antigo": 20.99,
+    "preco_novo": 12.99,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134224-820lb-mqqcchjv1szl00",
+    "link": "https://s.shopee.com.br/3VmP8Kyx2F"
+  },
+  {
+    "titulo": "Oxímetro de Dedo Digital Portátil | Medidor de Oxigênio SpO2 e Frequência Cardíaca com Tela LED Colorida",
+    "preco_antigo": 99.0,
+    "preco_novo": 13.99,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-7rfhq-m94jsi5hwaol47",
+    "link": "https://s.shopee.com.br/3LSyw1zaNC"
+  },
+  {
+    "titulo": "Balança Corporal Bioimpedância Profissional Bluetooth",
+    "preco_antigo": 100.0,
+    "preco_novo": 32.49,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-7rd6a-lv3dp6yxnoc3be",
+    "link": "https://s.shopee.com.br/3qPFWwxgMH"
+  },
+  {
+    "titulo": "Lavitan Cabelos e Unhas 60 Cápsulas",
+    "preco_antigo": 21.46,
+    "preco_novo": 15.99,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-81z1k-mdw8f2lwhn9e47",
+    "link": "https://s.shopee.com.br/3g5pKdyJhE"
+  },
+  {
+    "titulo": "Creatina Monohidratada Pura 1kg, 500g, 600, 300g, 300g Refil e 150g - Dark Lab",
+    "preco_antigo": 34.9,
+    "preco_novo": 29.9,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820ld-ms0e8jfsnb45e1",
+    "link": "https://s.shopee.com.br/2qWiL71UO3"
+  },
+  {
+    "titulo": "Clareador De Axilas, Virilhas, Corporal e Íntimo - Clear Beauty",
+    "preco_antigo": 159.9,
+    "preco_novo": 23.99,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820lp-mq3kdrcwzhmr8e",
+    "link": "https://s.shopee.com.br/2gDI8o27j0"
+  },
+  {
+    "titulo": "Massegeador de Pescoço 8 Pontos Aquecimento Relaxamento Tensão Ombro Mãos Massagem Alívio",
+    "preco_antigo": 199.99,
+    "preco_novo": 79.98,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-825zq-mm36v4rd0s8x39",
+    "link": "https://s.shopee.com.br/3B9Yjj0Di5"
+  },
+  {
+    "titulo": "FitHair AlwaysFit  | Biotina + Zinco + Selênio + Ferro + Cobre + Cisteína + Vitaminas | 30 Cápsulas",
+    "preco_antigo": 69.9,
+    "preco_novo": 49.9,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820m8-mrhjp42rilfp7e",
+    "link": "https://s.shopee.com.br/30q8XQ0r32"
+  },
+  {
+    "titulo": "Monitor De Pressão Arterial De Pulso Recarregável Alta XYY-2551",
+    "preco_antigo": 200.0,
+    "preco_novo": 39.88,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-7r98o-m94shi4qyr0902",
+    "link": "https://s.shopee.com.br/2BH1Xt41jr"
+  },
+  {
+    "titulo": "Lavitan Cabelos e Unhas 30 Comprimidos - Cimed",
+    "preco_antigo": 22.59,
+    "preco_novo": 9.99,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-81z1k-mdz4bsq0i29s68",
+    "link": "https://s.shopee.com.br/20xbLa4f4o"
+  },
+  {
+    "titulo": "OralGos Escova de Dente Deep Cleaning Pacote Familiar Com 6 Unidades",
+    "preco_antigo": 49.9,
+    "preco_novo": 29.9,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820ln-mux80eaz81dtc0",
+    "link": "https://s.shopee.com.br/2VtrwV2l3t"
+  },
+  {
+    "titulo": "Creatina Monohidratada - Growth Supplements - Sem sabor em pó",
+    "preco_antigo": 39.9,
+    "preco_novo": 37.9,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/sg-11134201-825bc-msdjt1q120i2a9",
+    "link": "https://s.shopee.com.br/2LaRkC3OOq"
+  },
+  {
+    "titulo": "Creatina Suplemento Monohidratada em Pó 100% Pura Importada - Soldiers Nutrition",
+    "preco_antigo": 249.9,
+    "preco_novo": 69.9,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820m7-mujaaapi26m844",
+    "link": "https://s.shopee.com.br/1W1Kkf6Z5f"
+  },
+  {
+    "titulo": "TOYADENT Pasta Espuma Muda de Cor, Refresca o Hálito, 90g",
+    "preco_antigo": 39.9,
+    "preco_novo": 19.9,
+    "horario": "hoje, 09:34",
+    "loja": "Shopee",
+    "selo": "",
+    "cupom": "",
+    "imagem": "https://down-br.img.susercontent.com/file/br-11134207-820m6-mqr76qfkkmpv2d",
+    "link": "https://s.shopee.com.br/1LhuYM7CQc"
   }
-
-  formBusca.addEventListener('submit', e => { e.preventDefault(); filtrar(); });
-  campoBusca.addEventListener('input', filtrar);
-  botoesLoja.forEach(btn => {
-    btn.addEventListener('click', e => {
-      e.preventDefault();
-      botoesLoja.forEach(b => b.classList.remove('ativa'));
-      btn.classList.add('ativa');
-      lojaAtual = btn.dataset.loja;
-      filtrar();
-    });
-  });
-</script>
-</body>
-</html>
+]
